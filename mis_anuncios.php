@@ -56,10 +56,10 @@ require_once 'inc/inicio.php';
     <?php foreach ($anuncios as $a): ?>
             <a href="<?= e(enlace('ver_anuncio.php', array('id' => $a['IdAnuncio']))) ?>">
                 <article class="publicacion">
-                    <img src="<?= e($a['FPrincipal']) ?>" alt="<?= e($a['Alternativo']) ?>" />
+                    <img src="<?= e(imagen_web($a['FPrincipal'])) ?>" alt="<?= e($a['Alternativo']) ?>" />
                     <h3><?= e($a['Titulo']) ?></h3>
                     <div class="bloque_usuario">
-                        <img src="<?= e($a['FotoUsuario'] ?: 'img/pfp.jpg') ?>" alt="Foto de perfil de <?= e($a['NomUsuario']) ?>" class="pfp" />
+                        <img src="<?= e(imagen_web($a['FotoUsuario'], 'img/pfp.jpg')) ?>" alt="Foto de perfil de <?= e($a['NomUsuario']) ?>" class="pfp" />
                         <h4><?= e($a['NomUsuario']) ?></h4>
                     </div>
                     <p><?= e($a['Ciudad']) ?></p>
@@ -70,6 +70,8 @@ require_once 'inc/inicio.php';
                 </article>
             </a>
             <p class="acciones"><a href="<?= e(enlace('anadir_foto.php', array('id' => $a['IdAnuncio']))) ?>">Añadir foto a este anuncio</a></p>
+            <p class="acciones"><a href="<?= e(enlace('modificar_anuncio.php', array('id' => $a['IdAnuncio']))) ?>">Modificar anuncio</a></p>
+            <p class="acciones"><a href="<?= e(enlace('eliminar_anuncio.php', array('id' => $a['IdAnuncio']))) ?>">Eliminar anuncio</a></p>
     <?php endforeach; ?>
 <?php endif; ?>
         </section>

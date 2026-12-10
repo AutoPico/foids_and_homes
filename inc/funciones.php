@@ -1,6 +1,7 @@
 <?php
 /* Funciones comunes de la aplicación */
 date_default_timezone_set('Europe/Madrid');
+const FOTOS_POR_PAGINA = 3;
 
 /** Escapa un valor para mostrarlo en HTML (previene XSS). */
 function e($value)
@@ -9,6 +10,24 @@ function e($value)
         return '';
     }
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function imagen_web($ruta, $respaldo = 'img/imagen1.jpg')
+{
+    $raiz = realpath(__DIR__ . '/..');
+    foreach (array($ruta, $respaldo) as $candidata) {
+        if (!is_string($candidata) || $candidata === '' || $raiz === false) {
+            continue;
+        }
+        $candidata = str_replace('\\', '/', $candidata);
+        $archivo = realpath($raiz . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, ltrim($candidata, '/')));
+        if ($archivo !== false
+            && is_file($archivo)
+            && strpos($archivo, $raiz . DIRECTORY_SEPARATOR) === 0) {
+            return $candidata;
+        }
+    }
+    return $respaldo;
 }
 
 function get($clave)

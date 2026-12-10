@@ -76,9 +76,15 @@ try {
         <div class="grid-fotos">
         <?php foreach ($fotosAnuncio as $foto): ?>
             <figure class="foto-item">
-                <img src="<?= htmlspecialchars($foto['Foto'], ENT_QUOTES, 'UTF-8') ?>"
+                <img src="<?= e(imagen_web($foto['Foto'])) ?>"
                      alt="<?= htmlspecialchars($foto['Alternativo'], ENT_QUOTES, 'UTF-8') ?>" />
                 <figcaption><?= htmlspecialchars($foto['Titulo'], ENT_QUOTES, 'UTF-8') ?></figcaption>
+<?php if (isset($usuarioActual)): ?>
+                <form action="eliminar_foto.php" method="get">
+                    <input type="hidden" name="id" value="<?= e((string) $foto['IdFoto']) ?>" />
+                    <button type="submit">Eliminar foto</button>
+                </form>
+<?php endif; ?>
             </figure>
         <?php endforeach; ?>
         </div>

@@ -73,7 +73,7 @@ require_once 'inc/inicio.php';
 <?php else: ?>
         <section class="perfil-usuario">
             <h1><?= htmlspecialchars($usuario['NomUsuario'], ENT_QUOTES, 'UTF-8') ?></h1>
-            <img src="<?= htmlspecialchars($usuario['Foto'] ?: 'img/pfp.jpg', ENT_QUOTES, 'UTF-8') ?>"
+            <img src="<?= e(imagen_web($usuario['Foto'], 'img/pfp.jpg')) ?>"
                  alt="Foto de perfil de <?= htmlspecialchars($usuario['NomUsuario'], ENT_QUOTES, 'UTF-8') ?>" />
             <p>Fecha de incorporación: <?= htmlspecialchars($usuario['FRegistro'], ENT_QUOTES, 'UTF-8') ?></p>
         </section>
@@ -87,7 +87,7 @@ require_once 'inc/inicio.php';
         <?php foreach ($anunciosUsuario as $anuncio): ?>
                 <article class="anuncio-resumen">
                     <a href="<?= e(enlace('detalle_anuncio.php', array('id' => $anuncio['IdAnuncio']))) ?>">
-                        <img src="<?= htmlspecialchars($anuncio['FPrincipal'], ENT_QUOTES, 'UTF-8') ?>"
+                        <img src="<?= e(imagen_web($anuncio['FPrincipal'])) ?>"
                              alt="<?= htmlspecialchars($anuncio['Alternativo'], ENT_QUOTES, 'UTF-8') ?>" />
                         <h3><?= htmlspecialchars($anuncio['Titulo'], ENT_QUOTES, 'UTF-8') ?></h3>
                         <p><?= htmlspecialchars($anuncio['Ciudad'], ENT_QUOTES, 'UTF-8') ?>,

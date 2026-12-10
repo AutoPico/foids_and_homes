@@ -1,12 +1,20 @@
 <?php
 require_once 'inc/funciones.php';
 require_once 'inc/select_paises.php';
+require_once 'inc/validacion.php';
 
 $mensajes = array(
     'usuario_vacio'   => 'El nombre de usuario es obligatorio.',
-    'password_vacio'  => 'La contraseña es obligatoria.',
+    'password_vacio'  => 'La contraseña no cumple los requisitos. ' . requisitos_clave_formulario(),
     'password2_vacio' => 'Debes repetir la contraseña.',
     'no_coinciden'    => 'La contraseña y la repetición de la contraseña no coinciden.',
+    'email_invalido'  => 'La dirección de correo electrónico no es válida.',
+    'sexo_vacio'      => 'Debes seleccionar un sexo.',
+    'fecha_invalida'  => 'La fecha no es válida o no tienes 18 años cumplidos.',
+    'pais_invalido'   => 'El país seleccionado no es válido.',
+    'usuario_existe'  => 'El nombre de usuario ya existe.',
+    'ciudad_invalida' => 'La ciudad no puede superar los 100 caracteres.',
+    'registro_error'  => 'No se ha podido completar el registro. Inténtalo de nuevo.',
 );
 // Flashdata: errores y datos escritos antes llegan por la sesión (se borran al leerlos), no por la URL
 $errores = array();
@@ -21,6 +29,13 @@ if (is_array($codigos)) {
 $errUsuario = isset($errores['usuario_vacio']) ? $errores['usuario_vacio'] : '';
 $errPassword = isset($errores['password_vacio']) ? $errores['password_vacio'] : '';
 $errPassword2 = isset($errores['password2_vacio']) ? $errores['password2_vacio'] : (isset($errores['no_coinciden']) ? $errores['no_coinciden'] : '');
+$errEmail = isset($errores['email_invalido']) ? $errores['email_invalido'] : '';
+$errSexo = isset($errores['sexo_vacio']) ? $errores['sexo_vacio'] : '';
+$errFecha = isset($errores['fecha_invalida']) ? $errores['fecha_invalida'] : '';
+$errPais = isset($errores['pais_invalido']) ? $errores['pais_invalido'] : '';
+$errUsuarioExiste = isset($errores['usuario_existe']) ? $errores['usuario_existe'] : '';
+$errRegistro = isset($errores['registro_error']) ? $errores['registro_error'] : '';
+$errCiudad = isset($errores['ciudad_invalida']) ? $errores['ciudad_invalida'] : '';
 
 // Datos escritos antes (se vuelven a mostrar para poder corregirlos)
 $anteriores = flash_pull('registro_datos', array());
@@ -45,6 +60,12 @@ require_once 'inc/inicio.php';
         <p>Introduce tus credenciales para crear una cuenta. Rellenar todos los campos obligatorios (*).</p>
 <?php if ($errores): ?>
         <p class="mensaje-error" role="alert">Hay errores en el formulario. Revísalos y vuelve a enviarlo.</p>
+<?php if ($errUsuarioExiste !== ''): ?>
+        <p class="mensaje-error" role="alert"><?= e($errUsuarioExiste) ?></p>
+<?php endif; ?>
+<?php if ($errRegistro !== ''): ?>
+        <p class="mensaje-error" role="alert"><?= e($errRegistro) ?></p>
+<?php endif; ?>
 <?php endif; ?>
         <form action="respuesta_registro.php" method="post" id="form-registro" novalidate>
           <div>
@@ -58,6 +79,7 @@ require_once 'inc/inicio.php';
             <input type="password" name="password" id="password"<?= $marca($errPassword) ?>
               placeholder="Ingresar contraseña..." autocomplete="new-password" aria-describedby="err-password" />
             <span id="err-password" class="mensaje-error"><?= e($errPassword) ?></span>
+            <small class="ayuda"><?= e(requisitos_clave_formulario()) ?></small>
           </div>
           <div>
             <label for="password2">Confirmar contraseña *</label>
@@ -67,7 +89,8 @@ require_once 'inc/inicio.php';
           </div>
           <div>
             <label for="email">Email</label>
-            <input type="text" name="email" id="email" value="<?= e($v['email']) ?>" placeholder="ejemplo@dominio.com" autocomplete="email" />
+            <input type="text" name="email" id="email" value="<?= e($v['email']) ?>"<?= $marca($errEmail) ?> placeholder="ejemplo@dominio.com" autocomplete="email" aria-describedby="err-email" />
+            <span id="err-email" class="mensaje-error"><?= e($errEmail) ?></span>
           </div>
           <fieldset class="sexo" id="fieldset-sexo">
             <legend>Sexo</legend>
@@ -83,22 +106,27 @@ require_once 'inc/inicio.php';
               <input type="radio" name="sexo" id="sexo_w" value="otro"<?= $v['sexo'] === 'otro' ? ' checked' : '' ?> />
               <label for="sexo_w">Otro</label>
             </div>
+            <span class="mensaje-error"><?= e($errSexo) ?></span>
           </fieldset>
           <div>
             <label for="fecha">Fecha de nacimiento</label>
-            <input type="text" name="fecha" id="fecha" value="<?= e($v['fecha']) ?>" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" />
+            <input type="text" name="fecha" id="fecha" value="<?= e($v['fecha']) ?>"<?= $marca($errFecha) ?> placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" aria-describedby="err-fecha" />
+            <span id="err-fecha" class="mensaje-error"><?= e($errFecha) ?></span>
           </div>
           <div>
             <label for="pais">País</label>
             <?php render_select_paises($v['pais']); ?>
+            <span class="mensaje-error"><?= e($errPais) ?></span>
           </div>
           <div>
             <label for="ciudad">Ciudad</label>
-            <input type="text" name="ciudad" id="ciudad" value="<?= e($v['ciudad']) ?>" />
+            <input type="text" name="ciudad" id="ciudad" maxlength="100" value="<?= e($v['ciudad']) ?>" />
+            <span class="mensaje-error"><?= e($errCiudad) ?></span>
           </div>
           <div>
             <label for="pfp">Foto de perfil</label>
             <input type="file" name="pfp" id="pfp" accept="image/*" />
+            <small class="ayuda">La foto de perfil no se almacena en esta práctica; se gestionará en una práctica posterior.</small>
           </div>
           <button type="submit">Registrarse</button>
         </form>

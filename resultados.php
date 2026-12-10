@@ -180,11 +180,11 @@ require_once 'inc/inicio.php';
     <?php foreach ($anuncios as $anuncio): ?>
             <a href="<?= e(enlace('detalle_anuncio.php', array('id' => $anuncio['IdAnuncio']))) ?>">
                 <article class="publicacion">
-                    <img src="<?= htmlspecialchars($anuncio['FPrincipal'], ENT_QUOTES, 'UTF-8') ?>"
+                    <img src="<?= e(imagen_web($anuncio['FPrincipal'])) ?>"
                          alt="<?= htmlspecialchars($anuncio['Alternativo'], ENT_QUOTES, 'UTF-8') ?>" />
                     <h3><?= htmlspecialchars($anuncio['Titulo'], ENT_QUOTES, 'UTF-8') ?></h3>
                     <div class="bloque_usuario">
-                        <img src="<?= htmlspecialchars($anuncio['FotoUsuario'] ?: 'img/pfp.jpg', ENT_QUOTES, 'UTF-8') ?>"
+                        <img src="<?= e(imagen_web($anuncio['FotoUsuario'], 'img/pfp.jpg')) ?>"
                              alt="Foto de perfil de <?= htmlspecialchars($anuncio['NomUsuario'], ENT_QUOTES, 'UTF-8') ?>"
                              class="pfp" />
                         <h4><?= htmlspecialchars($anuncio['NomUsuario'], ENT_QUOTES, 'UTF-8') ?></h4>

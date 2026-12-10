@@ -26,6 +26,14 @@ require_once 'inc/inicio.php';
                 <input type="hidden" name="id" value="<?= e($idAnuncio) ?>">
                 <button type="submit">Ver mensajes recibidos</button>
             </form>
+            <form action="modificar_anuncio.php" method="get">
+                <input type="hidden" name="id" value="<?= e($idAnuncio) ?>">
+                <button type="submit">Modificar anuncio</button>
+            </form>
+            <form action="eliminar_anuncio.php" method="get">
+                <input type="hidden" name="id" value="<?= e($idAnuncio) ?>">
+                <button type="submit">Eliminar anuncio</button>
+            </form>
         </article>
     </main>
 <?php require_once 'inc/pie.php'; ?>

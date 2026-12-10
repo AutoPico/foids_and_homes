@@ -51,7 +51,7 @@ require_once 'inc/inicio.php';
                 <ul>
                     <li><a href="<?= e(enlace('mis_datos.php')) ?>">Modificar mis datos</a></li>
                     <li><a href="<?= e(enlace('configurar.php')) ?>">Configurar el estilo de la página</a></li>
-                    <li><a href="<?= e(enlace('404.php')) ?>">Darse de baja</a></li>
+                    <li><a href="<?= e(enlace('darse_baja.php')) ?>">Darse de baja</a></li>
                     <li><a href="<?= e(enlace('mis_anuncios.php')) ?>">Mis anuncios</a></li>
                     <li><a href="<?= e(enlace('crear_anuncio.php')) ?>">Crear un anuncio nuevo</a></li>
                     <li><a href="<?= e(enlace('anadir_foto.php')) ?>">Añadir foto a un anuncio</a></li>

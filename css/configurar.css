@@ -1,51 +1,162 @@
-body {
-  background-color: var(--fondo);
-}
 main {
-  padding: 30px 20px;
-  margin-bottom: 30px;
+  padding: 32px 20px 48px;
+  background: var(--fondo);
 }
-main > .estilos {
-  max-width: 900px;
+
+.estilos {
+  max-width: 880px;
   margin: 0 auto;
+  padding: 30px clamp(18px, 4vw, 42px);
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
 }
-main > .estilos > h1 {
-  border-bottom: var(--linea) solid 5px;
-  padding-bottom: 5px;
+
+.estilos h1 {
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--linea);
 }
-main > .estilos > ul {
-  list-style: none;
+
+.estilos > p {
+  line-height: 1.6;
+}
+
+.estilos > p > a {
+  color: var(--enlace);
+  text-decoration: none;
+}
+
+.estilos > p > a:hover {
+  color: var(--enlace-hover);
+  text-decoration: underline;
+}
+
+.introduccion-estilos {
+  margin: 22px 0;
+  font-size: 1.05rem;
+}
+
+.form-estilos {
+  margin-top: 20px;
+}
+
+.lista-estilos {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+}
+
+.lista-estilos legend {
+  padding: 0 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.lista-estilos ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin: 0;
   padding: 0;
+  list-style: none;
+}
+
+.tarjeta-estilo {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 18px;
+  color: var(--texto);
+  background: var(--superficie-clara);
+  border: 2px solid var(--linea);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.tarjeta-estilo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+}
+
+.opcion-estilo.actual .tarjeta-estilo {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.tarjeta-estilo input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--acento);
+}
+
+.contenido-estilo {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 7px;
+  line-height: 1.4;
 }
-main > .estilos > ul > li {
-  background-color: var(--superficie);
-  border: var(--linea) solid 2px;
-  border-radius: 10px;
-  padding: 15px;
-  color: var(--texto);
+
+.contenido-estilo strong {
+  font-size: 1.1rem;
 }
-main > .estilos > ul > li.actual {
-  border-width: 4px;
-  border-style: double;
+
+.etiqueta-actual {
+  align-self: flex-start;
+  padding: 3px 9px;
+  color: var(--hover-texto);
+  background: var(--acento);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
 }
-main > .estilos > ul > li > h2 {
-  margin: 0 0 6px;
-  font-size: 1.3rem;
+
+.boton-estilos {
+  display: block;
+  margin: 22px 0 0 auto;
+  padding: 13px 22px;
+  color: var(--hover-texto);
+  background: var(--acento);
+  border: 0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
 }
-main > .estilos > ul > li > h2 > span {
-  font-size: 0.85rem;
-  font-weight: normal;
+
+.boton-estilos:hover {
+  background: var(--hover-fondo);
 }
-main > .estilos > ul > li > .fichero {
-  font-size: 0.85rem;
-  font-family: monospace;
+
+.boton-estilos:focus-visible,
+.tarjeta-estilo input:focus-visible,
+.estilos a:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
 }
-main > .estilos a {
-  color: var(--enlace);
-}
-main > .estilos a:hover {
-  color: var(--enlace-hover);
+
+@media (max-width: 520px) {
+  main {
+    padding: 20px 12px 32px;
+  }
+
+  .estilos {
+    padding: 22px 16px;
+  }
+
+  .lista-estilos {
+    padding: 14px;
+  }
+
+  .boton-estilos {
+    width: 100%;
+  }
 }

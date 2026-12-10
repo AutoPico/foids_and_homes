@@ -36,7 +36,7 @@ try {
 // Tabla de posibles costes: páginas, fotos (3 por página) y los 4 costes (B/N bajo, B/N alto, color bajo, color alto)
 $filas = array();
 for ($paginas = 1; $paginas <= 15; $paginas++) {
-    $fotos = $paginas * 3;
+    $fotos = $paginas * FOTOS_POR_PAGINA;
     $filas[] = array($paginas, $fotos,
         coste_folleto($paginas, $fotos, false, false), coste_folleto($paginas, $fotos, false, true),
         coste_folleto($paginas, $fotos, true, false), coste_folleto($paginas, $fotos, true, true));
@@ -157,7 +157,7 @@ require_once 'inc/inicio.php';
             <legend>Datos Personales y de Envío</legend>
 
             <label for="nombre">Nombre completo (*)</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Ingresar nombre..." />
+            <input type="text" id="nombre" name="nombre" maxlength="200" placeholder="Ingresar nombre..." />
 
             <label for="email">Correo electrónico (*)</label>
             <input type="text" id="email" name="email" placeholder="Ingresar email..." aria-describedby="ayuda-email" />
@@ -180,7 +180,7 @@ require_once 'inc/inicio.php';
             <small id="ayuda-cp" class="ayuda">5 dígitos. Ejemplo: 03110</small>
 
             <label for="telefono">Teléfono</label>
-            <input type="tel" name="telefono" id="telefono" placeholder="Número de teléfono..." />
+            <input type="tel" name="telefono" id="telefono" maxlength="20" placeholder="Número de teléfono..." />
 
             <label for="pais">País (*)</label>
             <select name="pais" id="pais">

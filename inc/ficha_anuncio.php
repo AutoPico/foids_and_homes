@@ -65,7 +65,7 @@ try {
     <h1><?= htmlspecialchars($detalleAnuncio['Titulo'], ENT_QUOTES, 'UTF-8') ?></h1>
 
     <figure class="foto-principal">
-        <img src="<?= htmlspecialchars($detalleAnuncio['FPrincipal'], ENT_QUOTES, 'UTF-8') ?>"
+        <img src="<?= e(imagen_web($detalleAnuncio['FPrincipal'])) ?>"
              alt="<?= htmlspecialchars($detalleAnuncio['Alternativo'], ENT_QUOTES, 'UTF-8') ?>" />
     </figure>
 
@@ -99,7 +99,7 @@ try {
     <?php else: ?>
         <div class="lista-miniaturas">
         <?php foreach ($miniaturasAnuncio as $foto): ?>
-            <img src="<?= htmlspecialchars($foto['Foto'], ENT_QUOTES, 'UTF-8') ?>"
+            <img src="<?= e(imagen_web($foto['Foto'])) ?>"
                  alt="<?= htmlspecialchars($foto['Alternativo'], ENT_QUOTES, 'UTF-8') ?>"
                  title="<?= htmlspecialchars($foto['Titulo'], ENT_QUOTES, 'UTF-8') ?>" />
         <?php endforeach; ?>

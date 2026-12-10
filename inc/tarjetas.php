@@ -5,7 +5,7 @@
     <?php foreach ($ultimosAnuncios as $anuncio): ?>
         <a href="<?= e(enlace('detalle_anuncio.php', array('id' => $anuncio['IdAnuncio']))) ?>">
             <article>
-                <img src="<?= htmlspecialchars($anuncio['FPrincipal'], ENT_QUOTES, 'UTF-8') ?>"
+                <img src="<?= e(imagen_web($anuncio['FPrincipal'])) ?>"
                      alt="<?= htmlspecialchars($anuncio['Alternativo'], ENT_QUOTES, 'UTF-8') ?>" />
                 <h3><?= htmlspecialchars($anuncio['Titulo'], ENT_QUOTES, 'UTF-8') ?></h3>
                 <div class="bloque_info">

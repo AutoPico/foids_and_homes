@@ -1,6 +1,7 @@
 <?php
 require_once 'inc/funciones.php';
 require_once 'inc/select_paises.php';
+require_once 'inc/validacion.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     redirigir('registro.php');
@@ -13,22 +14,53 @@ foreach (array('usuario', 'email', 'sexo', 'fecha', 'pais', 'ciudad') as $campo)
 $password = post('password');
 $password2 = post('password2');
 
-// Validación: usuario, contraseña y repetir contraseña escritos, y contraseñas iguales
 $errores = array();
-if (!escrito($datos['usuario'])) {
-    $errores[] = 'usuario_vacio';
-}
-if (!escrito($password)) {
-    $errores[] = 'password_vacio';
-}
-if (!escrito($password2)) {
-    $errores[] = 'password2_vacio';
-}
-if (escrito($password) && escrito($password2) && $password !== $password2) {
-    $errores[] = 'no_coinciden';
-}
+if (!validar_usuario_formulario($datos['usuario'])) $errores[] = 'usuario_vacio';
+if (!validar_clave_formulario($password)) $errores[] = 'password_vacio';
+if ($password !== $password2) $errores[] = 'no_coinciden';
+if (!validar_email_formulario($datos['email'])) $errores[] = 'email_invalido';
+if (mb_strlen($datos['ciudad'], 'UTF-8') > 100) $errores[] = 'ciudad_invalida';
+$sexos = array('hombre' => 1, 'mujer' => 2, 'otro' => 3);
+if (!isset($sexos[$datos['sexo']])) $errores[] = 'sexo_vacio';
+$fechaNacimiento = validar_fecha_formulario($datos['fecha']);
+if ($fechaNacimiento === null) $errores[] = 'fecha_invalida';
+$paisId = validar_entero_formulario($datos['pais'], 1, 2147483647);
+if ($paisId === null) $errores[] = 'pais_invalido';
+
 if ($errores) {
     flash_set('registro_err', $errores);
+    flash_set('registro_datos', $datos);
+    redirigir('registro.php');
+}
+
+try {
+    $conexion = conectar_bd();
+    $stmtPais = $conexion->prepare('SELECT 1 FROM Paises WHERE IdPais = ?');
+    $stmtPais->bind_param('i', $paisId);
+    $stmtPais->execute();
+    if ($stmtPais->get_result()->num_rows !== 1) {
+        $stmtPais->close();
+        $conexion->close();
+        flash_set('registro_err', array('pais_invalido'));
+        flash_set('registro_datos', $datos);
+        redirigir('registro.php');
+    }
+    $stmtPais->close();
+
+    $hash = password_hash($password, PASSWORD_DEFAULT);
+    $stmt = $conexion->prepare(
+        'INSERT INTO Usuarios (NomUsuario, Clave, Email, Sexo, FNacimiento, Ciudad, Pais, Foto, Estilo)
+         VALUES (?, ?, ?, ?, ?, ?, ?, NULL, 1)'
+    );
+    $ciudad = $datos['ciudad'];
+    $sexoId = $sexos[$datos['sexo']];
+    $stmt->bind_param('sssissi', $datos['usuario'], $hash, $datos['email'], $sexoId, $fechaNacimiento, $ciudad, $paisId);
+    $stmt->execute();
+    $stmt->close();
+    $conexion->close();
+} catch (mysqli_sql_exception $e) {
+    error_log('Error al registrar usuario: ' . $e->getMessage());
+    flash_set('registro_err', array($e->getCode() === 1062 ? 'usuario_existe' : 'registro_error'));
     flash_set('registro_datos', $datos);
     redirigir('registro.php');
 }
