@@ -1,0 +1,74 @@
+body {
+  background-color: var(--fondo);
+}
+main {
+  background-color: var(--fondo);
+}
+main > div.container {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  padding: 30px;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  width: 50%;
+  max-width: 500px;
+  margin: 20px auto;
+  background-color: var(--superficie);
+}
+main > div.container > hr {
+  border: 1px solid var(--linea);
+  width: 10%;
+  margin: 10px auto 0 auto;
+}
+main > div.container > p {
+  margin-top: 10px;
+}
+main > div.container > form {
+  margin: 10px auto 0 auto;
+  width: 80%;
+}
+main > div.container > form > div {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  margin-top: 20px;
+}
+main > div.container > form > div > input {
+  padding: 16px;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  margin-top: 6px;
+  background-color: var(--fondo);
+}
+main > div.container > form > button {
+  padding: 16px 40px;
+  margin: 20px 2px 0 2px;
+  border-radius: 6px;
+  background-color: var(--acento);
+  color: var(--texto);
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+main > div.container > form > button:hover {
+  background-color: var(--hover-fondo);
+  color: var(--hover-texto);
+}
+main > div.container > p > a {
+  text-decoration: none;
+  color: var(--enfasis);
+}
+main > div.container > p > a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  main > div.container { width: 80%; }
+}
+@media (max-width: 480px) {
+  main > div.container {
+    width: 95%;
+    padding: 20px 12px;
+  }
+}

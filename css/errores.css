@@ -1,0 +1,49 @@
+/* Estilos comunes de ayuda y errores de formularios (login, registro, solicitar folleto) */
+
+.ayuda {
+    display: block;
+    font-size: 0.85em;
+    margin-top: 4px;
+}
+
+.mensaje-error {
+    color: #c0392b;
+    font-size: 0.85em;
+    font-weight: bold;
+    display: block;
+    margin: 4px 0 0;
+}
+
+.mensaje-error:not(:empty)::before {
+    content: "\26A0\FE0E  ";
+}
+
+/* .input-error.input-error: sube la especificidad para ganar a los estilos propios de cada página */
+form input.input-error.input-error,
+form select.input-error.input-error,
+form textarea.input-error.input-error,
+#formulario > form > fieldset input.input-error.input-error,
+#formulario > form > fieldset select.input-error.input-error,
+#formulario > form > fieldset textarea.input-error.input-error {
+    border: 2px solid #e74c3c;
+    background-color: rgba(231, 76, 60, 0.12);
+}
+
+form fieldset.input-error {
+    border: 2px solid #e74c3c;
+}
+
+/* En el formulario del folleto los campos tienen margen inferior propio */
+#formulario .mensaje-error {
+    margin-top: -6px;
+    margin-bottom: 10px;
+}
+
+#formulario .ayuda {
+    margin-top: -6px;
+    margin-bottom: 8px;
+}
+
+#tabla-dinamica-costes[hidden] {
+    display: none;
+}

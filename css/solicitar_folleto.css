@@ -1,0 +1,321 @@
+body {
+    background-color: var(--fondo);
+}
+
+#tarifas {
+    background-color: var(--acento);
+}
+
+#tarifas>section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 70%;
+    margin: auto;
+    padding: 20px 0;
+}
+
+#tarifas>section>div {
+    margin: 30px;
+}
+
+#tarifas>section>div>h2 {
+    margin-bottom: 20px;
+}
+
+#tarifas>section>h2 {
+    margin-bottom: 10px;
+}
+
+#tarifas>section>table {
+    border: 1px solid var(--linea);
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    width: 60%;
+}
+
+#tarifas>section>table>caption {
+    margin-bottom: 10px;
+}
+
+#tarifas>section>table th,
+#tarifas>section>table td {
+    padding: 10px 15px;
+    text-align: left;
+    border: 1px solid var(--linea);
+    background-color: var(--fondo);
+}
+
+#tarifas>section>table>thead {
+    background-color: var(--superficie);
+    color: var(--texto);
+}
+
+#tarifas>section>table>thead>tr>th {
+    padding: 10px 15px;
+}
+
+#formulario {
+    background-color: var(--superficie);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 60%;
+    margin: 30px auto;
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+}
+
+#formulario>h2 {
+    margin-top: 30px;
+}
+
+#formulario>p {
+    margin: 20px 0;
+}
+
+#formulario>form {
+    text-align: start;
+    width: 80%;
+    margin: 0 auto 30px auto;
+}
+
+#formulario>form>fieldset {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+    padding: 20px;
+    background-color: var(--superficie-clara);
+    margin-bottom: 20px;
+}
+
+#formulario>form>fieldset>legend {
+    font-weight: 700;
+}
+
+#formulario>form>fieldset>label {
+    font-weight: 600;
+    margin: 10px 0 4px 0;
+}
+
+#formulario>form>fieldset input[type="text"],
+#formulario>form>fieldset input[type="email"],
+#formulario>form>fieldset input[type="number"],
+#formulario>form>fieldset input[type="date"],
+#formulario>form>fieldset input[type="tel"],
+#formulario>form>fieldset textarea,
+#formulario>form>fieldset select {
+    margin-bottom: 10px;
+    background-color: var(--fondo);
+    padding: 10px;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+}
+
+#formulario>form>fieldset input[type="text"]:focus,
+#formulario>form>fieldset input[type="email"]:focus,
+#formulario>form>fieldset input[type="number"]:focus,
+#formulario>form>fieldset input[type="date"]:focus,
+#formulario>form>fieldset input[type="tel"]:focus,
+#formulario>form>fieldset textarea:focus,
+#formulario>form>fieldset select:focus {
+    outline: 2px solid var(--linea);
+    border-color: var(--linea);
+}
+
+#formulario>form>fieldset input[type="color"] {
+    background-color: var(--fondo);
+    border-radius: 4px;
+}
+
+#formulario>form>fieldset .radio-group,
+#formulario>form>fieldset input[type="radio"] {
+    accent-color: var(--control);
+}
+
+#formulario>form>fieldset .radio-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+#formulario>form>fieldset .radio-container input[type="radio"] {
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+#formulario>form>fieldset .radio-container label {
+    margin-bottom: 0;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+#formulario>form .button-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+#formulario>form .button-group button {
+    padding: 12px 24px;
+    border: 1px solid var(--linea);
+    background-color: var(--acento);
+    color: var(--texto);
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 0 0 10px 0;
+}
+
+#formulario>form .button-group button:hover {
+    background-color: var(--hover-fondo);
+    color: var(--hover-texto);
+}
+
+#formulario>form .button-group button[type="reset"] {
+    background-color: var(--superficie-alt);
+}
+
+#formulario>form .button-group button[type="reset"]:hover {
+    background-color: var(--hover-fondo);
+    color: var(--hover-texto);
+}
+
+@media (max-width: 900px) {
+    #tarifas>section {
+        width: 90%;
+    }
+    #tarifas>section>table {
+        width: 90%;
+    }
+    #formulario {
+        width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    #formulario>form {
+        width: 95%;
+    }
+    #formulario>form>fieldset {
+        padding: 12px;
+    }
+    #tarifas>section>div {
+        margin: 16px 0;
+    }
+    #tarifas>section>table th,
+    #tarifas>section>table td {
+        padding: 6px 8px;
+        font-size: 0.85rem;
+    }
+}
+
+
+/* Estilos para la tabla dinámica generada por JavaScript */
+
+#tabla-dinamica-costes {
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #fff;
+    /* O el color que encaje con tu diseño */
+    color: #000;
+}
+
+#tabla-dinamica-costes th,
+#tabla-dinamica-costes td {
+    border: 1px solid #000;
+    padding: 8px 12px;
+}
+
+#tabla-dinamica-costes th {
+    background-color: #d3d3d3;
+    /* Fondo gris para las cabeceras */
+    text-align: center;
+    font-weight: bold;
+}
+
+#tabla-dinamica-costes td {
+    text-align: right;
+    /* Alinear los números a la derecha como en la Figura 1 */
+}
+
+
+/* Centrar el contenedor del botón y la tabla */
+
+#seccion-calculo-costes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 30px auto;
+    width: 100%;
+}
+
+
+/* Dar estilo verde al botón */
+
+#btn-toggle-tabla {
+    margin: 20px 0;
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    background-color: var(--acento);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#btn-toggle-tabla:hover {
+    background-color: var(--hover-fondo);
+    color: var(--hover-texto);
+}
+
+#contenedor-tabla-costes {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Tabla de costes calculada con PHP (mismos estilos que la de JavaScript) */
+#tabla-costes-php {
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #fff;
+    /* O el color que encaje con tu diseño */
+    color: #000;
+}
+
+#tabla-costes-php th,
+#tabla-costes-php td {
+    border: 1px solid #000;
+    padding: 8px 12px;
+}
+
+#tabla-costes-php th {
+    background-color: #d3d3d3;
+    /* Fondo gris para las cabeceras */
+    text-align: center;
+    font-weight: bold;
+}
+
+#tabla-costes-php td {
+    text-align: right;
+    /* Alinear los números a la derecha como en la Figura 1 */
+}
+
+
+/* Centrar el contenedor del botón y la tabla */
+
+
+#seccion-costes-php {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 30px auto;
+    width: 100%;
+}

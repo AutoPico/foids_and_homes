@@ -1,0 +1,31 @@
+@charset "UTF-8";
+/* Modo noche */
+:root {
+  color-scheme: dark; /* Esto es para q la barra de navegacion por ejemplo este en oscuro (modo noche) */
+
+  --fondo: #14171c;
+  --superficie: #232933;
+  --superficie-alt: #323b4a;
+  --superficie-clara: #2c3442;
+  --acento: #1f6f66;
+  --control: #5fd3c4;
+  --velo: rgba(255, 255, 255, 0.06);
+
+  --texto: #e4e6ea;
+  --texto-suave: #c2c8d0;
+  --enfasis: #8fd9cf;
+  --linea: #8a94a3;
+
+  --hover-fondo: #5fd3c4;
+  --hover-texto: #0b0f12;
+
+  --enlace: #8ab4ff;
+  --enlace-visitado: #c9adff;
+  --enlace-hover: #8fd9cf;
+  --foco: #ffd54a;
+}
+
+/* Para q no quede feo le hemos puesto radio al borde ya q la img es naranja y no se puede cambiar */
+.logo {
+  border-radius: 8px;
+}

@@ -1,0 +1,79 @@
+main {
+  background-color: var(--fondo);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+main > div {
+  text-align: center;
+  padding: 80px 20px 20px 20px;
+  width: 60%;
+}
+main > div > h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+main > div > p {
+  font-size: 18px;
+}
+main > section {
+  border: 2px dotted var(--linea);
+  border-radius: 10px;
+  margin: 30px;
+  padding: 20px 80px;
+}
+main > section > h2 {
+  text-align: center;
+  border-bottom: 1px solid var(--linea);
+  padding-bottom: 6px;
+}
+main > section > ul {
+  margin: 20px 0;
+  list-style: none;
+  padding-left: 0;
+}
+main > section > ul > li {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+main > a {
+  padding: 18px;
+  margin: 10px;
+  border-radius: 6px;
+  background-color: var(--acento);
+  color: var(--texto);
+  text-decoration: none;
+  margin-bottom: 40px;
+}
+main > a:hover {
+  background-color: var(--hover-fondo);
+  color: var(--hover-texto);
+}
+
+.color-folleto {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  background-color: var(--mauve);
+  border: 2px solid var(--linea);
+  border-radius: 6px;
+  vertical-align: middle;
+  margin-left: 5px;
+}
+
+.precio {
+  justify-content: space-between;
+  display: flex;
+  align-items: center;
+}
+.precio > p {
+  font-size: 18px;
+  padding: 20px;
+  border: 2px solid var(--linea);
+}
+
+@media (max-width: 480px) {
+  main > div { width: 95%; padding: 40px 12px 12px 12px; }
+  main > section { margin: 15px; padding: 15px; }
+}

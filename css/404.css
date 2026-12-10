@@ -1,0 +1,35 @@
+body {
+  background-color: var(--fondo);
+}
+main {
+  padding: 200px 20px;
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+main > h1 {
+  margin-bottom: 10px;
+}
+main > a {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  background-color: var(--acento);
+  border-radius: 6px;
+  margin-top: 10px;
+  text-decoration: none;
+  color: var(--texto);
+}
+main > a:hover {
+  background-color: var(--hover-fondo);
+  color: var(--hover-texto);
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 80px 20px;
+  }
+}

@@ -1,0 +1,91 @@
+@charset "UTF-8";
+/* Modo contraste alto */
+:root {
+  --fondo: #ffffff;
+  --superficie: #ffd699;
+  --superficie-alt: #ffb74d;
+  --superficie-clara: #fff0d6;
+  --acento: #7de0d0;
+  --control: #000000;
+  --velo: rgba(255, 255, 255, 0.5);
+
+  --texto: #000000;
+  --texto-suave: #1a1a1a;
+  --enfasis: #00263a;
+  --linea: #000000;
+
+  --hover-fondo: #000000;
+  --hover-texto: #ffffff;
+
+  --enlace: #0000b8;
+  --enlace-visitado: #4b0082;
+  --enlace-hover: #003d36;
+  --foco: #b30000;
+}
+
+/* Los enlaces siempre subrayados */
+a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.18em;
+}
+a:hover,
+a:focus-visible {
+  text-decoration-thickness: 0.2em;
+}
+
+main > div.articulos > a,
+main > .resultados > a {
+  text-decoration: none !important;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline-width: 4px;
+}
+
+/* Bordes negros q se vean bien para todos los contenidos */
+header,
+footer {
+  border-bottom: 3px solid var(--linea);
+}
+footer {
+  border-top: 3px solid var(--linea);
+  border-bottom: 0;
+}
+main > div.articulos > a > article,
+main > .resultados > a > .publicacion,
+main > article,
+main > section:not(.titulo):not(.resultados),
+main > div.container,
+main > div.buscar-resultados > section.buscar,
+#formulario,
+#cuadro_texto {
+  border: 2px solid var(--linea);
+}
+main > div.articulos > a > article:hover,
+main > .resultados > a > .publicacion:hover {
+  border-color: var(--linea);
+  outline: 4px solid var(--linea);
+}
+input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="color"]),
+select,
+textarea,
+button,
+header > div > a {
+  border: 2px solid var(--linea);
+}
+header > div > a:hover,
+button:hover {
+  text-decoration-thickness: 0.15em;
+}
+
+/* Tablas con las celdas con mas borde */
+table,
+th,
+td {
+  border: 2px solid var(--linea);
+}
+
+.logo {
+  border-radius: 8px;
+}

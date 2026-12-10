@@ -1,0 +1,119 @@
+@charset "UTF-8";
+/* Modo letra grande */
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+:root {
+  --font-titulos: "Atkinson Hyperlegible", "Verdana", "Tahoma", sans-serif;
+  --font-texto: "Atkinson Hyperlegible", "Verdana", "Tahoma", sans-serif;
+}
+
+/* Todo crece en general */
+
+html {
+  font-size: 150%;
+}
+body {
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  word-spacing: 0.08em;
+  text-align: left;
+}
+
+/* Líneas de texto aumentadas de tamaño en toda la pagina */
+p,
+li,
+dd,
+label,
+caption {
+  max-width: 80ch;
+}
+p + p,
+li + li {
+  margin-top: 0.5em;
+}
+
+/* Hemos cambiado los PX por REM porq estos si escalan y los PX no */
+main > div > h1 { font-size: 2rem; }                       
+main > div > p { font-size: 1.15rem; }
+main > section > ul > li { font-size: 1.25rem; }
+.precio > p { font-size: 1.15rem; }
+main > section.titulo > h2 { font-size: 1.9rem; }          
+main > div.container > form > button { font-size: 1rem; }  
+
+header,
+footer {
+  gap: 16px;
+}
+main > div.articulos {
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+}
+main > div.articulos > a > article > h3 {
+  white-space: normal; /* el título ya no se corta con los puntos suspensivos (...) */
+}
+.bloque_info {
+  flex-wrap: wrap;
+}
+main > .resultados > a > .publicacion {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+}
+main > .resultados > a > .publicacion > img:first-child {
+  grid-row: auto;
+  grid-column: 1;
+  height: 220px;
+}
+main > .resultados > a > .publicacion > h3:nth-of-type(1),
+main > .resultados > a > .publicacion > h3:nth-of-type(2) {
+  grid-column: 1;
+  grid-row: auto;
+  justify-self: start;
+}
+main > .resultados > a > .publicacion > .bloque_usuario {
+  grid-column: 1;
+  grid-row: auto;
+}
+main > article > dl {
+  grid-template-columns: 1fr;
+}
+main > div.container,
+main > div.buscar-resultados > section.buscar,
+#formulario,
+#tarifas > section {
+  width: 92%;
+  max-width: 44rem;
+}
+#tarifas > section > table {
+  width: 100%;
+}
+main > div:not(.articulos) {
+  width: 92%;
+}
+main > section {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+main > section.titulo {
+  width: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+main > div.buscar-resultados {
+  flex-direction: column;
+}
+main > div > a,
+main > a,
+main > form > button,
+button {
+  min-height: 2.75rem; /* botones auemntados de tamaño */
+}
+
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere; /* los títulos largos nunca desbordan en pantallas estrechas */
+}
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+}

@@ -1,0 +1,204 @@
+body {
+  background-color: var(--fondo);
+}
+main {
+  background-color: var(--fondo);
+  margin-bottom: 50px;
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+main > section > h1 {
+  margin-top: 5px;
+  padding-left: 0;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+}
+main > section > nav > ul {
+  list-style: none;
+  padding: 0 0 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+  border-bottom: var(--linea) solid 7px;
+}
+main > section > nav > ul > li > a {
+  text-decoration: none;
+  color: var(--texto);
+  display: inline-block;
+  padding: 6px 4px;
+}
+main > section > nav > ul > li > a:hover {
+  text-decoration: underline;
+}
+
+main > form {
+  border-bottom: var(--linea) solid 7px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+main > form > label {
+  margin: 20px 10px 20px 0;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+main > form > input {
+  margin: 20px 10px 20px 0;
+  padding: 10px 20px;
+  flex: 1 1 200px;
+  max-width: 400px;
+  border-radius: 6px;
+  border: 1px solid var(--linea);
+}
+main > form > button {
+  margin: 20px 0;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  background-color: var(--acento);
+  font-size: 1rem;
+  cursor: pointer;
+}
+main > form > button:hover {
+  background-color: var(--hover-fondo);
+  color: var(--hover-texto);
+}
+
+main > h1,
+main > h2 {
+  margin-top: 5px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+}
+main > div.articulos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+main > div.articulos > a {
+  text-decoration: none;
+}
+main > div.articulos > a > article {
+  padding: 5px;
+  background-color: var(--superficie);
+  border: var(--superficie) 5px solid;
+  color: var(--texto);
+  display: grid;
+  border-radius: 10px;
+}
+main > div.articulos > a > article > img {
+  border-radius: 10px;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+main > div.articulos > a > article > h3 {
+  text-decoration: underline;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+main > div.articulos > a > article:hover {
+  background-color: var(--superficie-alt);
+  border-color: var(--superficie-alt);
+}
+
+.pfp {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: var(--superficie-alt) 3px solid;
+  margin-left: 10px;
+}
+
+.bloque_usuario {
+  display: flex;
+  align-content: center;
+  flex-direction: row;
+  align-items: center;
+  color: var(--texto);
+}
+
+.bloque_info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--texto);
+  gap: 10px;
+}
+
+.bloque_precio_m2 {
+  display: flex;
+  flex-direction: column;
+}
+
+.rating {
+  color: var(--texto);
+}
+
+
+@media (max-width: 1024px) {
+  main > div.articulos { grid-template-columns: repeat(3, 1fr); }
+
+  main > section > nav > ul {
+    justify-content: center;
+    gap: 8px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  main > div.articulos { grid-template-columns: repeat(2, 1fr); }
+
+  main > section > nav > ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  main > section > nav > ul > li {
+    width: 100%;
+    text-align: center;
+  }
+  main > section > nav > ul > li > a {
+    display: block;
+    padding: 8px;
+    background-color: var(--velo);
+    border-radius: 6px;
+  }
+
+  main > form > label { font-size: 1.3rem; }
+}
+
+@media (max-width: 480px) {
+  main {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+  main > div.articulos { grid-template-columns: 1fr; }
+  main > form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  main > form > label {
+    margin: 16px 0 0 0;
+    font-size: 1.2rem;
+    text-align: center;
+  }
+  main > form > input {
+    margin: 8px 0;
+    padding: 10px;
+    max-width: 100%;
+    flex: 0 0 auto; /* en columna, flex-basis sería la altura */
+  }
+  main > form > button {
+    margin: 0 0 16px 0;
+  }
+}

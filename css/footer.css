@@ -1,0 +1,62 @@
+footer {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-content: space-between;
+  background-color: var(--superficie);
+  flex-wrap: wrap;
+  gap: 20px;
+}
+footer > section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+footer > section > h2 {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+footer > section > ul {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-direction: column;
+}
+footer > section > ul > li {
+  margin: 4px 0;
+}
+footer > section > ul > li > a {
+  text-decoration: none;
+  color: var(--texto);
+}
+footer > section > ul > li > a:hover {
+  text-decoration: underline;
+}
+footer > section > p {
+  margin: 2px 0;
+}
+footer > section > p > a {
+  text-decoration: none;
+  color: var(--texto);
+}
+footer > section > p > a:hover {
+  text-decoration: underline;
+}
+
+footer hr {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Texto que sólo se muestra en la versión impresa (ver print.css) */
+.solo-impresion {
+  display: none;
+}

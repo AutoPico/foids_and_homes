@@ -1,0 +1,21 @@
+body {
+  background-color: var(--fondo);
+}
+main {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+main > section > article {
+  background-color: var(--acento);
+  margin: 10px 0;
+  border-radius: 7px;
+  padding: 15px;
+  border: var(--linea) solid 3px;
+}
+main > section > h2 {
+  border-bottom: var(--linea) solid 5px;
+  margin-top: 20px;
+}
+main > p > a:hover {
+  color: var(--enlace-hover);
+}

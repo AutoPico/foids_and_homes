@@ -1,0 +1,367 @@
+@charset "UTF-8";
+/* CSS para Imprimir la pagina web (CTRL + P) */
+
+@page {
+  size: A4;
+  margin: 2cm;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: #fff;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 12pt;
+  line-height: 1.4;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  color: #000;
+  line-height: 1.2;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+h1 {
+  font-size: 22pt;
+  margin: 0 0 0.5cm;
+}
+h2 {
+  font-size: 18pt;
+  margin: 0.6cm 0 0.3cm;
+}
+h3 {
+  font-size: 14pt;
+  margin: 0.4cm 0 0.2cm;
+}
+h4 {
+  font-size: 12pt;
+  margin: 0.2cm 0;
+}
+p,
+li,
+dd,
+td,
+th,
+label,
+legend {
+  font-size: 12pt;
+  orphans: 3;
+  widows: 3;
+}
+p {
+  margin: 0 0 0.3cm;
+}
+
+/* Elementos eliminados porq al impirmirlos no se necesitan ---- */
+.skip-link,
+nav,                       /* barra de navegación y menu de usuario */
+header > div,              /* Iniciar sesión y registrarse */
+form[action="resultados.html"], /* búsqueda rápida */
+button,                    /* fuera boton porq no hace nada ni aporta nada */
+hr,
+i.fas, i.far, i.fab,       /* iconos */
+.pfp {
+  /* foto de perfil */
+  display: none !important;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 0.3cm;
+  margin-bottom: 0.6cm;
+  border-bottom: 1.5pt solid #000;
+}
+.logo {
+  height: 1.8cm;
+  width: auto;
+}
+header > p {
+  margin: 0;
+}
+
+main {
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+/* Las imágenes de los anuncios si q se mantienen */
+main img {
+  max-width: 100%;
+  height: auto;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Enlaces subrayados, en negro y mostrando su URL (escrito literalmente) */
+a {
+  color: #000;
+  text-decoration: underline;
+}
+main a[href]:not([href^="#"]):not([href^="mailto:"])::after {
+  content: " (" attr(href) ")"; /* Aqui va el contenido q estamos generando a la hora de imprimir*/
+  font-size: 10pt;
+  font-style: italic;
+  word-break: break-all;
+}
+footer a[href^="mailto:"] {
+  text-decoration: none;
+}
+
+main > div.articulos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6cm;
+}
+main > div.articulos > a {
+  text-decoration: none;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+main > div.articulos > a > article {
+  border: 1pt solid #000;
+  padding: 0.3cm;
+}
+main > div.articulos > a > article > img {
+  width: 100%;
+  height: 4cm;
+  object-fit: cover;
+}
+main > div.articulos > a > article h3,
+main > div.articulos > a > article h4 {
+  margin: 0.15cm 0;
+}
+.bloque_info,
+.bloque_precio_m2 {
+  display: block;
+}
+.rating span[aria-hidden="true"] {
+  display: none; /* las estrellas se sustituyen por el texto */
+}
+.sr-only {
+  position: static !important;
+  clip: auto !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+/* Resultados de búsqueda */
+main > .resultados > a {
+  display: block;
+  text-decoration: none;
+  margin-bottom: 0.5cm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+main > .resultados .publicacion {
+  border: 1pt solid #000;
+  padding: 0.3cm;
+  overflow: hidden;
+}
+main > .resultados .publicacion > img:first-child {
+  float: left;
+  width: 6cm;
+  height: 4cm;
+  object-fit: cover;
+  margin: 0 0.5cm 0.2cm 0;
+}
+main > .resultados .publicacion h3 {
+  margin-top: 0;
+}
+main > .resultados .publicacion p {
+  margin: 0 0 0.1cm;
+}
+
+/* Detalle del anuncio */
+main > article {
+  break-inside: auto;
+}
+main > article > h2 {
+  margin-top: 0;
+}
+main > article > img {
+  width: 100%;
+  max-height: 9cm;
+  object-fit: cover;
+}
+main > article > dl {
+  display: grid;
+  grid-template-columns: 4cm 1fr;
+  gap: 0.15cm 0.5cm;
+  margin: 0.3cm 0;
+}
+main > article > dl > dt {
+  font-weight: bold;
+}
+main > article > dl > dd {
+  margin: 0;
+}
+main > article > figure {
+  display: flex;
+  gap: 0.4cm;
+  margin: 0.3cm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+main > article > figure > img {
+  width: 4.5cm;
+  height: 3cm;
+  object-fit: cover;
+  border: 0.5pt solid #000;
+}
+#cuadro_texto {
+  border-left: 3pt solid #000;
+  padding-left: 0.4cm;
+}
+
+/* Solicitud de folleto y mensajes enviados */
+main > section,
+main > div > section {
+  border: 1pt solid #000;
+  padding: 0.4cm 0.6cm;
+  margin: 0.5cm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+main > section.resultados {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+main > section > ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.3cm 0;
+}
+main > section > ul > li {
+  margin-bottom: 0.25cm;
+}
+.precio {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 0.5pt solid #000;
+  margin-top: 0.3cm;
+  padding-top: 0.2cm;
+}
+.precio > p {
+  font-size: 14pt;
+  font-weight: bold;
+  margin: 0;
+}
+
+.color-folleto {
+  display: inline-block;
+  width: 1cm;
+  height: 0.6cm;
+  background-color: var(--mauve, #ab6a6a);
+  border: 1pt solid #000;
+  vertical-align: middle;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Tabla */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.3cm 0;
+}
+caption {
+  font-weight: bold;
+  text-align: left;
+  margin-bottom: 0.2cm;
+}
+th,
+td {
+  border: 0.75pt solid #000;
+  padding: 0.15cm 0.3cm;
+  text-align: left;
+  background: none;
+}
+thead {
+  display: table-header-group;
+}
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Formularios */
+form {
+  margin: 0.3cm 0;
+}
+fieldset {
+  border: 0.75pt solid #000;
+  padding: 0.3cm;
+  margin: 0 0 0.4cm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+legend {
+  font-weight: bold;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 0.2cm;
+}
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 0.75pt solid #000;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  padding: 0.1cm;
+}
+input[type="radio"],
+input[type="checkbox"] {
+  display: inline;
+  width: auto;
+}
+
+/* Footer */
+footer {
+  display: block;
+  margin-top: 0.8cm;
+  padding-top: 0.3cm;
+  border-top: 1.5pt solid #000;
+  font-size: 10pt;
+}
+footer > section:first-child {
+  display: none; /* enlaces de navegación */
+}
+footer p {
+  font-size: 10pt;
+  margin: 0 0 0.1cm;
+}
+footer .solo-impresion {
+  display: block;
+}
+
+/* El panel de últimos anuncios y los avisos no se imprimen */
+#ultimos,
+.aviso-flash,
+.aviso-recordado {
+  display: none !important;
+}

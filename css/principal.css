@@ -1,0 +1,24 @@
+@charset "UTF-8";
+/* Estilo PREDETERMINADO */
+:root {
+  --fondo: #ffe6c7;
+  --superficie: #f4a261;
+  --superficie-alt: #e76f51;
+  --superficie-clara: #f4b683;
+  --acento: #2a9d8f;
+  --control: #2a9d8f;
+  --velo: rgba(255, 255, 255, 0.3);
+
+  --texto: #000000;
+  --texto-suave: #333333;
+  --enfasis: #13252d;
+  --linea: #264653;
+
+  --hover-fondo: #264653;
+  --hover-texto: #ffffff;
+
+  --enlace: #0b2a99;
+  --enlace-visitado: #551a8b;
+  --enlace-hover: #7a1f00;
+  --foco: #1f2a8c;
+}

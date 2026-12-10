@@ -1,0 +1,51 @@
+body {
+  background-color: var(--fondo);
+}
+main {
+  padding: 30px 20px;
+  margin-bottom: 30px;
+}
+main > .estilos {
+  max-width: 900px;
+  margin: 0 auto;
+}
+main > .estilos > h1 {
+  border-bottom: var(--linea) solid 5px;
+  padding-bottom: 5px;
+}
+main > .estilos > ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+main > .estilos > ul > li {
+  background-color: var(--superficie);
+  border: var(--linea) solid 2px;
+  border-radius: 10px;
+  padding: 15px;
+  color: var(--texto);
+}
+main > .estilos > ul > li.actual {
+  border-width: 4px;
+  border-style: double;
+}
+main > .estilos > ul > li > h2 {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+}
+main > .estilos > ul > li > h2 > span {
+  font-size: 0.85rem;
+  font-weight: normal;
+}
+main > .estilos > ul > li > .fichero {
+  font-size: 0.85rem;
+  font-family: monospace;
+}
+main > .estilos a {
+  color: var(--enlace);
+}
+main > .estilos a:hover {
+  color: var(--enlace-hover);
+}

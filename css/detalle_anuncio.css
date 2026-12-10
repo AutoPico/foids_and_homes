@@ -1,0 +1,117 @@
+body {
+  background-color: var(--fondo);
+}
+main {
+  background-color: var(--fondo);
+  padding: 30px 20px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+}
+main > article {
+  border: var(--linea) solid 1px;
+  background-color: var(--superficie);
+  border-radius: 12px;
+  padding: 30px;
+  width: 100%;
+  max-width: 900px;
+  color: var(--texto);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 15px;
+}
+main > article > h1 {
+  font-size: 2rem;
+  margin-bottom: 5px;
+  color: var(--texto);
+}
+main > article > img {
+  border-radius: 10px;
+  width: 100%;
+  height: auto;
+  max-height: 450px;
+  object-fit: cover;
+}
+main > article > h2 {
+  font-size: 1.5rem;
+  color: var(--texto);
+}
+main > article > p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+main > article > h3 {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  border-bottom: var(--linea) solid 3px;
+  padding-bottom: 5px;
+  color: var(--enfasis);
+}
+main > article > dl {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 20px;
+  background-color: var(--velo);
+  padding: 15px;
+  border-radius: 8px;
+  width: 100%;
+}
+main > article > dl > dt {
+  font-weight: bold;
+  color: var(--enfasis);
+}
+main > article > dl > dd {
+  margin: 0;
+}
+main > article > figure {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+main > article > figure > img {
+  border-radius: 8px;
+  width: 150px;
+  height: 100px;
+  object-fit: cover;
+  border: 2px solid var(--linea);
+  transition: transform 0.2s;
+}
+main > article > figure > img:hover {
+  transform: scale(1.05);
+}
+main > article > form {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+}
+main > article > form > button {
+  padding: 12px 25px;
+  border-radius: 7px;
+  border: none;
+  background-color: var(--acento);
+  text-decoration: none;
+  color: var(--texto);
+  cursor: pointer;
+}
+main > article > form > button:hover {
+  background-color: var(--hover-fondo);
+  color: var(--hover-texto);
+}
+
+#cuadro_texto {
+  width: 100%;
+  max-width: 800px;
+  background-color: var(--superficie-alt);
+  padding: 15px;
+  border-radius: 8px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+@media (max-width: 480px) {
+  main > article { padding: 16px; }
+  main > article > h1 { font-size: 1.5rem; }
+  main > article > dl { grid-template-columns: 1fr; }
+}
