@@ -63,18 +63,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!validar_texto_alternativo($v['alt'])) $errores['alt'] = 'El texto alternativo debe tener al menos 10 caracteres y no comenzar por foto, imagen o texto.';
     if ($idAnuncio === null || !anuncio_es_del_usuario($idAnuncio, $usuarioActual)) $errores['anuncio'] = 'Selecciona uno de tus anuncios.';
     if (!isset($_FILES['foto']) || !isset($_FILES['foto']['error']) || $_FILES['foto']['error'] !== UPLOAD_ERR_OK) {
-        $errores['foto'] = 'Selecciona la foto. Antes de enviarla, copia ese archivo manualmente a la carpeta img del servidor.';
+        $errores['foto'] = 'Selecciona una fotografía válida.';
     } else {
-        $nombreArchivo = basename(str_replace('\\', '/', (string) $_FILES['foto']['name']));
-        $rutaEnServidor = __DIR__ . '/img/' . $nombreArchivo;
-        if ($nombreArchivo === '' || !is_file($rutaEnServidor) || @getimagesize($rutaEnServidor) === false) {
-            $errores['foto'] = 'La foto seleccionada debe ser una imagen ya copiada manualmente en la carpeta img del servidor.';
+        $subida = subir_imagen_segura('foto', 'img', $usuarioActual . '_anuncio_' . (string) $idAnuncio);
+        if (!$subida['ok']) {
+            $errores['foto'] = $subida['error'];
+        } else {
+            $nombreArchivo = $subida['ruta'];
         }
     }
     if (!$errores) {
         try {
             $conexion = conectar_bd();
-            $foto = 'img/' . $nombreArchivo;
+            $foto = $nombreArchivo;
             $conexion->begin_transaction();
             $stmtCantidad = $conexion->prepare('SELECT COUNT(*) AS Total FROM Fotos WHERE Anuncio = ?');
             $stmtCantidad->bind_param('i', $idAnuncio);
@@ -99,6 +100,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (isset($conexion) && $conexion instanceof mysqli) {
                 $conexion->rollback();
             }
+            if ($nombreArchivo !== '') {
+                borrar_archivo_seguro($nombreArchivo);
+            }
             error_log('Error al añadir foto: ' . $e->getMessage());
             $errorBD = 'No se ha podido añadir la foto.';
         }
@@ -115,7 +119,7 @@ require_once 'inc/inicio.php';
       <div class="container">
         <h1>Añadir foto a un anuncio</h1>
         <hr />
-        <p>Rellena los datos de la foto. Todos los campos son obligatorios. En esta práctica, copia primero la imagen manualmente a la carpeta <code>img</code> del servidor; no se guarda mediante la subida del formulario.</p>
+        <p>Rellena los datos de la foto. Todos los campos son obligatorios.</p>
 <?php if ($errorBD !== null): ?>
         <p class="mensaje-error" role="alert"><?= e($errorBD) ?></p>
 <?php endif; ?>

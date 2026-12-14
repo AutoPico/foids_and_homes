@@ -13,7 +13,7 @@ $error = null;
 try {
     $conexion = conectar_bd();
     $stmt = $conexion->prepare(
-        'SELECT f.IdFoto, f.Titulo, f.Alternativo, f.Anuncio
+        'SELECT f.IdFoto, f.Titulo, f.Alternativo, f.Foto, f.Anuncio, a.FPrincipal
          FROM Fotos f INNER JOIN Anuncios a ON f.Anuncio = a.IdAnuncio
          INNER JOIN Usuarios u ON a.Usuario = u.IdUsuario
          WHERE f.IdFoto = ? AND u.NomUsuario = ?'
@@ -31,7 +31,21 @@ try {
         $stmt->bind_param('i', $id);
         $stmt->execute();
         $stmt->close();
+        if ($foto['Foto'] === $foto['FPrincipal']) {
+            $stmt = $conexion->prepare('SELECT Foto, Alternativo FROM Fotos WHERE Anuncio = ? ORDER BY IdFoto ASC LIMIT 1');
+            $stmt->bind_param('i', $foto['Anuncio']);
+            $stmt->execute();
+            $siguiente = $stmt->get_result()->fetch_assoc();
+            $stmt->close();
+            $rutaPrincipal = $siguiente ? $siguiente['Foto'] : 'img/imagen1.jpg';
+            $altPrincipal = $siguiente ? $siguiente['Alternativo'] : 'Imagen de anuncio';
+            $stmt = $conexion->prepare('UPDATE Anuncios SET FPrincipal = ?, Alternativo = ? WHERE IdAnuncio = ?');
+            $stmt->bind_param('ssi', $rutaPrincipal, $altPrincipal, $foto['Anuncio']);
+            $stmt->execute();
+            $stmt->close();
+        }
         $conexion->close();
+        borrar_archivo_seguro($foto['Foto']);
         flash_set('aviso', 'La foto se ha eliminado.');
         redirigir('ver_foto.php', array('id' => (int) $foto['Anuncio']));
     }

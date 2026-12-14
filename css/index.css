@@ -145,6 +145,21 @@ main > div.articulos > a > article:hover {
   color: var(--texto);
 }
 
+.seleccion-expertos,
+.consejo-compra {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  background-color: var(--superficie);
+}
+
+.seleccion-expertos article img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 8px;
+}
 
 @media (max-width: 1024px) {
   main > div.articulos { grid-template-columns: repeat(3, 1fr); }

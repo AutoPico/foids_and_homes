@@ -49,7 +49,7 @@ function buscar_usuario_bd($nombreUsuario)
 {
     global $mysqli;
 
-    $sql = "SELECT u.IdUsuario, u.NomUsuario, u.Clave, u.Estilo, e.Nombre AS NombreEstilo, e.Fichero AS FicheroEstilo
+    $sql = "SELECT u.IdUsuario, u.NomUsuario, u.Clave, u.Foto, u.Estilo, e.Nombre AS NombreEstilo, e.Fichero AS FicheroEstilo
             FROM Usuarios u
             LEFT JOIN Estilos e ON u.Estilo = e.IdEstilo
             WHERE u.NomUsuario = ?

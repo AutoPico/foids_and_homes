@@ -8,7 +8,7 @@ $conexion = null;
 
 try {
     $conexion = conectar_bd();
-    $stmt = $conexion->prepare('SELECT IdUsuario, Clave FROM Usuarios WHERE NomUsuario = ?');
+    $stmt = $conexion->prepare('SELECT IdUsuario, Clave, Foto FROM Usuarios WHERE NomUsuario = ?');
     $stmt->bind_param('s', $usuarioActual);
     $stmt->execute();
     $usuario = $stmt->get_result()->fetch_assoc();
@@ -33,6 +33,31 @@ try {
 
     $totalFotos = 0;
     foreach ($resumen as $anuncio) $totalFotos += (int) $anuncio['Fotos'];
+
+    $rutasFotos = array();
+    $stmt = $conexion->prepare(
+        'SELECT a.FPrincipal FROM Anuncios a WHERE a.Usuario = ?'
+    );
+    $stmt->bind_param('i', $idUsuario);
+    $stmt->execute();
+    $resultadoPrincipales = $stmt->get_result();
+    while ($filaPrincipal = $resultadoPrincipales->fetch_assoc()) {
+        $rutasFotos[] = $filaPrincipal['FPrincipal'];
+    }
+    $resultadoPrincipales->close();
+    $stmt->close();
+
+    $stmt = $conexion->prepare(
+        'SELECT f.Foto FROM Fotos f INNER JOIN Anuncios a ON f.Anuncio = a.IdAnuncio WHERE a.Usuario = ?'
+    );
+    $stmt->bind_param('i', $idUsuario);
+    $stmt->execute();
+    $resultadoGaleria = $stmt->get_result();
+    while ($filaGaleria = $resultadoGaleria->fetch_assoc()) {
+        $rutasFotos[] = $filaGaleria['Foto'];
+    }
+    $resultadoGaleria->close();
+    $stmt->close();
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!verificar_clave_usuario(post('clave_actual'), $usuario['Clave'])) {
@@ -64,6 +89,12 @@ try {
             $stmt->execute();
             $stmt->close();
             $conexion->commit();
+            foreach ($rutasFotos as $rutaFoto) {
+                borrar_archivo_seguro($rutaFoto);
+            }
+            if (isset($usuario['Foto']) && strpos((string) $usuario['Foto'], 'img/perfiles/') === 0) {
+                borrar_archivo_seguro($usuario['Foto']);
+            }
             cerrar_sesion();
             $conexion->close();
             flash_set('aviso', 'Tu cuenta se ha dado de baja.');

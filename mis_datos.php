@@ -22,6 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nuevaCiudad = trim(post('ciudad'));
     $nuevaClave = post('password');
     $repetidaClave = post('password2');
+    $eliminarFoto = post('eliminar_foto') === '1';
     $errores = array();
     $sexos = array('hombre' => 1, 'mujer' => 2, 'otro' => 3);
     $valoresFormulario = array(
@@ -64,6 +65,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    $fotoNueva = $actual && isset($actual['Foto']) ? $actual['Foto'] : null;
+    $fotoSubida = null;
+    if (isset($_FILES['pfp']) && isset($_FILES['pfp']['error']) && $_FILES['pfp']['error'] !== UPLOAD_ERR_NO_FILE) {
+        $subida = subir_imagen_segura('pfp', 'img/perfiles', $nuevoUsuario !== '' ? $nuevoUsuario : $usuarioActual);
+        if (!$subida['ok']) {
+            $errores[] = $subida['error'];
+        } else {
+            $fotoNueva = $subida['ruta'];
+            $fotoSubida = $subida['ruta'];
+        }
+    } elseif ($eliminarFoto) {
+        $fotoNueva = null;
+    }
+
     if (!$errores) {
         try {
             $conexion = conectar_bd();
@@ -83,17 +98,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $errores[] = 'El nombre de usuario ya existe.';
                 $stmtUsuario->close();
                 $conexion->close();
+                if ($fotoSubida !== null) {
+                    borrar_archivo_seguro($fotoSubida);
+                }
             } else {
                 $stmtUsuario->close();
                 $clave = $nuevaClave !== '' ? password_hash($nuevaClave, PASSWORD_DEFAULT) : $actual['Clave'];
                 $sexoId = $sexos[$nuevoSexo];
                 $stmt = $conexion->prepare(
-                    'UPDATE Usuarios SET NomUsuario = ?, Clave = ?, Email = ?, Sexo = ?, FNacimiento = ?, Ciudad = ?, Pais = ? WHERE IdUsuario = ?'
+                    'UPDATE Usuarios SET NomUsuario = ?, Clave = ?, Email = ?, Sexo = ?, FNacimiento = ?, Ciudad = ?, Pais = ?, Foto = ? WHERE IdUsuario = ?'
                 );
-                $stmt->bind_param('sssissii', $nuevoUsuario, $clave, $nuevoEmail, $sexoId, $fechaNacimiento, $nuevaCiudad, $paisId, $idActual);
+                $stmt->bind_param('sssissisi', $nuevoUsuario, $clave, $nuevoEmail, $sexoId, $fechaNacimiento, $nuevaCiudad, $paisId, $fotoNueva, $idActual);
                 $stmt->execute();
                 $stmt->close();
                 $conexion->close();
+                if (isset($actual['Foto']) && $actual['Foto'] !== $fotoNueva && strpos((string) $actual['Foto'], 'img/perfiles/') === 0) {
+                    borrar_archivo_seguro($actual['Foto']);
+                }
                 if ($nuevoUsuario !== $usuarioActual || $nuevaClave !== '') {
                     if (isset($_COOKIE[COOKIE_RECORDAR]) && is_string($_COOKIE[COOKIE_RECORDAR])) {
                         $hash = hash('sha256', $_COOKIE[COOKIE_RECORDAR]);
@@ -109,6 +130,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 redirigir('mis_datos.php');
             }
         } catch (mysqli_sql_exception $e) {
+            if ($fotoSubida !== null) {
+                borrar_archivo_seguro($fotoSubida);
+            }
             error_log('Error al actualizar datos: ' . $e->getMessage());
             $errorFormulario = 'No se han podido guardar los datos.';
         } finally {
@@ -118,6 +142,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
     if ($errores) {
+        if (isset($fotoSubida) && $fotoSubida !== null) {
+            borrar_archivo_seguro($fotoSubida);
+        }
         $errorFormulario = implode(' ', $errores);
     }
 }
@@ -183,7 +210,7 @@ require_once 'inc/inicio.php';
         <p class="mensaje-error" role="alert"><?= e($errorFormulario) ?></p>
 <?php endif; ?>
         <p>Estos son tus datos de registro. Para guardar cambios debes introducir tu contraseña actual.</p>
-        <form id="form-datos" action="mis_datos.php" method="post" novalidate>
+        <form id="form-datos" action="mis_datos.php" method="post" enctype="multipart/form-data" novalidate>
           <div>
             <label for="usuario">Nombre de usuario</label>
             <input type="text" id="usuario" name="usuario" value="<?= e($datosFormulario['NomUsuario']) ?>" autocomplete="username" />
@@ -231,7 +258,9 @@ require_once 'inc/inicio.php';
           <div>
             <p>Foto de perfil actual:</p>
             <img src="<?= e(imagen_web($datos['Foto'], 'img/pfp.jpg')) ?>" alt="Foto de perfil de <?= e($datos['NomUsuario']) ?>" width="120" height="120" />
-            <p>La foto de perfil se gestiona en una práctica posterior.</p>
+            <label for="pfp">Cambiar foto de perfil</label>
+            <input type="file" name="pfp" id="pfp" accept="image/*" />
+            <label><input type="checkbox" name="eliminar_foto" value="1" /> Eliminar foto de perfil</label>
           </div>
           <div>
             <label for="clave_actual">Contraseña actual *</label>

@@ -12,7 +12,7 @@ $conexion = null;
 try {
     $conexion = conectar_bd();
     $stmt = $conexion->prepare(
-        'SELECT a.Titulo, a.Ciudad, COUNT(f.IdFoto) AS Fotos
+        'SELECT a.Titulo, a.Ciudad, a.FPrincipal, COUNT(f.IdFoto) AS Fotos
          FROM Anuncios a LEFT JOIN Fotos f ON f.Anuncio = a.IdAnuncio
          WHERE a.IdAnuncio = ? GROUP BY a.IdAnuncio'
     );
@@ -30,6 +30,16 @@ try {
         if (!$actual || !verificar_clave_usuario(post('clave_actual'), $actual['Clave'])) {
             $error = 'La contraseña actual no es correcta.';
         } else {
+            $rutasFotos = array();
+            $stmtFotos = $conexion->prepare('SELECT Foto FROM Fotos WHERE Anuncio = ?');
+            $stmtFotos->bind_param('i', $id);
+            $stmtFotos->execute();
+            $resultadoFotos = $stmtFotos->get_result();
+            while ($filaFoto = $resultadoFotos->fetch_assoc()) {
+                $rutasFotos[] = $filaFoto['Foto'];
+            }
+            $resultadoFotos->close();
+            $stmtFotos->close();
             $conexion->begin_transaction();
             $stmt = $conexion->prepare('DELETE FROM Mensajes WHERE Anuncio = ?');
             $stmt->bind_param('i', $id);
@@ -49,6 +59,10 @@ try {
             $stmt->close();
             $conexion->commit();
             $conexion->close();
+            borrar_archivo_seguro($anuncio['FPrincipal']);
+            foreach ($rutasFotos as $rutaFoto) {
+                borrar_archivo_seguro($rutaFoto);
+            }
             flash_set('aviso', 'El anuncio se ha eliminado.');
             redirigir('mis_anuncios.php');
         }

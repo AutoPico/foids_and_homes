@@ -1,0 +1,27 @@
+[
+  {
+    "categoria": "Compra",
+    "importancia": "Baja",
+    "descripcion": "Haz una lista de deseos y necesidades para tu nueva vivienda."
+  },
+  {
+    "categoria": "Venta",
+    "importancia": "Baja",
+    "descripcion": "Si no tienes prisa por vender, fija primero un precio alto y bájalo poco a poco."
+  },
+  {
+    "categoria": "Compra",
+    "importancia": "Media",
+    "descripcion": "Compara todas las viviendas que hayas visitado."
+  },
+  {
+    "categoria": "Venta",
+    "importancia": "Media",
+    "descripcion": "Limpia la vivienda, repasa la pintura y solventa los desperfectos."
+  },
+  {
+    "categoria": "Compra",
+    "importancia": "Alta",
+    "descripcion": "Revisa las cargas registrales y los gastos asociados antes de firmar."
+  }
+]

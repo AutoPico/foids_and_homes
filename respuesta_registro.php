@@ -33,6 +33,18 @@ if ($errores) {
     redirigir('registro.php');
 }
 
+$fotoRuta = null;
+if (isset($_FILES['pfp']) && isset($_FILES['pfp']['error']) && $_FILES['pfp']['error'] !== UPLOAD_ERR_NO_FILE) {
+    $subida = subir_imagen_segura('pfp', 'img/perfiles', $datos['usuario']);
+    if (!$subida['ok']) {
+        flash_set('registro_err', array('registro_error'));
+        flash_set('registro_datos', $datos);
+        flash_set('registro_foto_error', $subida['error']);
+        redirigir('registro.php');
+    }
+    $fotoRuta = $subida['ruta'];
+}
+
 try {
     $conexion = conectar_bd();
     $stmtPais = $conexion->prepare('SELECT 1 FROM Paises WHERE IdPais = ?');
@@ -41,6 +53,9 @@ try {
     if ($stmtPais->get_result()->num_rows !== 1) {
         $stmtPais->close();
         $conexion->close();
+        if ($fotoRuta !== null) {
+            borrar_archivo_seguro($fotoRuta);
+        }
         flash_set('registro_err', array('pais_invalido'));
         flash_set('registro_datos', $datos);
         redirigir('registro.php');
@@ -50,15 +65,18 @@ try {
     $hash = password_hash($password, PASSWORD_DEFAULT);
     $stmt = $conexion->prepare(
         'INSERT INTO Usuarios (NomUsuario, Clave, Email, Sexo, FNacimiento, Ciudad, Pais, Foto, Estilo)
-         VALUES (?, ?, ?, ?, ?, ?, ?, NULL, 1)'
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)'
     );
     $ciudad = $datos['ciudad'];
     $sexoId = $sexos[$datos['sexo']];
-    $stmt->bind_param('sssissi', $datos['usuario'], $hash, $datos['email'], $sexoId, $fechaNacimiento, $ciudad, $paisId);
+    $stmt->bind_param('sssissis', $datos['usuario'], $hash, $datos['email'], $sexoId, $fechaNacimiento, $ciudad, $paisId, $fotoRuta);
     $stmt->execute();
     $stmt->close();
     $conexion->close();
 } catch (mysqli_sql_exception $e) {
+    if ($fotoRuta !== null) {
+        borrar_archivo_seguro($fotoRuta);
+    }
     error_log('Error al registrar usuario: ' . $e->getMessage());
     flash_set('registro_err', array($e->getCode() === 1062 ? 'usuario_existe' : 'registro_error'));
     flash_set('registro_datos', $datos);
@@ -92,6 +110,9 @@ require_once 'inc/inicio.php';
           <li><strong>Fecha de nacimiento:</strong> <?= e($datos['fecha'] !== '' ? $datos['fecha'] : 'No indicada') ?></li>
           <li><strong>País:</strong> <?= e(isset($paisesLista[$datos['pais']]) ? $paisesLista[$datos['pais']] : 'No indicado') ?></li>
           <li><strong>Ciudad:</strong> <?= e($datos['ciudad'] !== '' ? $datos['ciudad'] : 'No indicada') ?></li>
+<?php if ($fotoRuta !== null): ?>
+          <li><strong>Fotografía:</strong><br /><img src="<?= e($fotoRuta) ?>" alt="Foto de perfil seleccionada" width="120" height="120" /></li>
+<?php endif; ?>
         </ul>
       </section>
       <a href="login.php">Iniciar sesión</a>

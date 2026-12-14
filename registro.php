@@ -36,6 +36,7 @@ $errPais = isset($errores['pais_invalido']) ? $errores['pais_invalido'] : '';
 $errUsuarioExiste = isset($errores['usuario_existe']) ? $errores['usuario_existe'] : '';
 $errRegistro = isset($errores['registro_error']) ? $errores['registro_error'] : '';
 $errCiudad = isset($errores['ciudad_invalida']) ? $errores['ciudad_invalida'] : '';
+$errFoto = flash_pull('registro_foto_error', '');
 
 // Datos escritos antes (se vuelven a mostrar para poder corregirlos)
 $anteriores = flash_pull('registro_datos', array());
@@ -66,8 +67,11 @@ require_once 'inc/inicio.php';
 <?php if ($errRegistro !== ''): ?>
         <p class="mensaje-error" role="alert"><?= e($errRegistro) ?></p>
 <?php endif; ?>
+<?php if (is_string($errFoto) && $errFoto !== ''): ?>
+        <p class="mensaje-error" role="alert"><?= e($errFoto) ?></p>
 <?php endif; ?>
-        <form action="respuesta_registro.php" method="post" id="form-registro" novalidate>
+<?php endif; ?>
+        <form action="respuesta_registro.php" method="post" id="form-registro" enctype="multipart/form-data" novalidate>
           <div>
             <label for="usuario">Nombre de usuario *</label>
             <input type="text" id="usuario" name="usuario" value="<?= e($v['usuario']) ?>"<?= $marca($errUsuario) ?>
@@ -126,7 +130,7 @@ require_once 'inc/inicio.php';
           <div>
             <label for="pfp">Foto de perfil</label>
             <input type="file" name="pfp" id="pfp" accept="image/*" />
-            <small class="ayuda">La foto de perfil no se almacena en esta práctica; se gestionará en una práctica posterior.</small>
+            <small class="ayuda">Opcional. Formatos admitidos: JPG, PNG, GIF y WebP.</small>
           </div>
           <button type="submit">Registrarse</button>
         </form>
