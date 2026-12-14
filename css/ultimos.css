@@ -1,68 +1,118 @@
 @charset "UTF-8";
+
 /* Panel "Últimos anuncios visitados", mensajes flash y aviso de usuario recordado */
 
 #ultimos {
-  background-color: var(--fondo);
-  padding: 20px;
-  margin: 20px;
+    background-color: var(--fondo);
+    padding: 20px;
+    margin: 20px;
 }
-#ultimos > h2 {
-  margin-bottom: 12px;
+
+#ultimos>h2 {
+    margin-bottom: 12px;
 }
-#ultimos > ul {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
+
+#ultimos>ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
 }
-#ultimos > ul > li > a {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  height: 100%;
-  padding: 10px;
-  border-radius: 8px;
-  background-color: var(--superficie-clara);
-  color: var(--texto);
-  text-decoration: none;
+
+#ultimos>ul>li>a {
+    display: block;
+    height: 100%;
+    color: var(--texto);
+    text-decoration: none;
 }
-#ultimos > ul > li > a:hover {
-  background-color: var(--hover-fondo);
-  color: var(--hover-texto);
+
+#ultimos>ul>li>a>article {
+    display: grid;
+    padding: 5px;
+    height: 100%;
+    background-color: var(--superficie);
+    border: 5px solid var(--superficie);
+    border-radius: 10px;
 }
+
 #ultimos img {
-  width: 100%;
-  height: 120px;
-  object-fit: cover;
-  border-radius: 6px;
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+#ultimos h3 {
+    margin-bottom: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+#ultimos .bloque_info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+    color: var(--texto);
+}
+
+#ultimos>ul>li>a:hover>article {
+    background-color: var(--superficie-alt);
+    border-color: var(--superficie-alt);
 }
 
 .aviso-flash,
 .aviso-recordado {
-  margin: 0;
-  padding: 12px 20px;
-  background-color: var(--superficie-clara);
-  color: var(--texto);
-  border-bottom: 2px solid var(--linea);
-  text-align: center;
+    margin: 0;
+    padding: 12px 20px;
+    background-color: var(--superficie-clara);
+    color: var(--texto);
+    border-bottom: 2px solid var(--linea);
+    text-align: center;
 }
 
 .saludo {
-  font-size: 1.2em;
-  margin: 0 0 10px;
+    font-size: 1.2em;
+    margin: 0 0 10px;
 }
 
-/* "Recordarme en este equipo": mayor especificidad que login.css para que el checkbox quede en línea */
-main > div.container > form > div.recordar {
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
+@media (max-width: 1024px) {
+    #ultimos>ul {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
-main > div.container > form > div.recordar > input {
-  padding: 0;
-  margin: 0;
-  width: auto;
-  border-radius: 0;
+
+@media (max-width: 768px) {
+    #ultimos>ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    #ultimos>ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* "Recordarme en este equipo": mayor especificidad que login.css para que el checkbox quede en línea */
+
+main>div.container>form>div.recordar {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+main>div.container>form>div.recordar>input {
+    padding: 0;
+    margin: 0;
+    width: auto;
+    border-radius: 0;
 }

@@ -11,10 +11,14 @@ $ultimos = ultimos_anuncios();
 <?php foreach ($ultimos as $id => $a): ?>
             <li>
                 <a href="<?= e(enlace('detalle_anuncio.php', array('id' => $id))) ?>">
-                    <img src="<?= e($a['foto']) ?>" alt="<?= e($a['foto_alt']) ?>" width="200" height="120">
-                    <strong><?= e($a['titulo']) ?></strong>
-                    <span><?= e($a['ciudad']) ?>, <?= e($a['pais']) ?></span>
-                    <span><?= e($a['precio']) ?></span>
+                    <article>
+                        <img src="<?= e($a['foto']) ?>" alt="<?= e($a['foto_alt']) ?>">
+                        <h3><?= e($a['titulo']) ?></h3>
+                        <div class="bloque_info">
+                            <p><?= e($a['ciudad']) ?>, <?= e($a['pais']) ?></p>
+                            <p class="precio"><?= e($a['precio']) ?></p>
+                        </div>
+                    </article>
                 </a>
             </li>
 <?php endforeach; ?>
