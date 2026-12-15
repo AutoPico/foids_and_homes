@@ -115,6 +115,6 @@ require_once 'inc/inicio.php';
 <?php endif; ?>
         </ul>
       </section>
-      <a href="login.php">Iniciar sesión</a>
+      <a class="boton" href="login.php">Iniciar sesión</a>
     </main>
 <?php require_once 'inc/pie.php'; ?>

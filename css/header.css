@@ -24,6 +24,29 @@ a {
 a:where(:visited) {
   color: var(--enlace-visitado);
 }
+
+body main a.boton,
+body main a.boton-volver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 2px solid var(--linea);
+  border-radius: 7px;
+  background-color: var(--acento);
+  color: var(--texto);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+body main a.boton:hover,
+body main a.boton:focus-visible,
+body main a.boton-volver:hover,
+body main a.boton-volver:focus-visible {
+  background-color: var(--hover-fondo);
+  color: var(--hover-texto);
+}
 input,
 select,
 textarea,

@@ -14,7 +14,7 @@ try {
                 a.Texto, a.Ciudad, a.Superficie, a.NHabitaciones, a.NBanyos,
                 a.Planta, a.Anyo, a.FRegistro, a.Usuario AS IdUsuario,
                 p.NomPais, ta.NomTAnuncio, tv.NomTVivienda,
-                u.NomUsuario
+                u.NomUsuario, u.Foto AS FotoUsuario
          FROM Anuncios a
          INNER JOIN Paises p ON a.Pais = p.IdPais
          INNER JOIN TiposAnuncios ta ON a.TAnuncio = ta.IdTAnuncio
@@ -69,12 +69,19 @@ try {
              alt="<?= htmlspecialchars($detalleAnuncio['Alternativo'], ENT_QUOTES, 'UTF-8') ?>" />
     </figure>
 
-    <p><strong>Operación:</strong> <?= htmlspecialchars($detalleAnuncio['NomTAnuncio'], ENT_QUOTES, 'UTF-8') ?></p>
-    <p><strong>Tipo de inmueble:</strong> <?= htmlspecialchars($detalleAnuncio['NomTVivienda'], ENT_QUOTES, 'UTF-8') ?></p>
-    <p><strong>Precio:</strong> <?= htmlspecialchars((string)$detalleAnuncio['Precio'], ENT_QUOTES, 'UTF-8') ?> €</p>
-    <p><strong>Ubicación:</strong> <?= htmlspecialchars($detalleAnuncio['Ciudad'], ENT_QUOTES, 'UTF-8') ?>,
-       <?= htmlspecialchars($detalleAnuncio['NomPais'], ENT_QUOTES, 'UTF-8') ?></p>
-    <p><strong>Fecha de publicación:</strong> <?= htmlspecialchars($detalleAnuncio['FRegistro'], ENT_QUOTES, 'UTF-8') ?></p>
+    <dl class="detalles-anuncio">
+        <dt>Operación</dt>
+        <dd><?= htmlspecialchars($detalleAnuncio['NomTAnuncio'], ENT_QUOTES, 'UTF-8') ?></dd>
+        <dt>Tipo de inmueble</dt>
+        <dd><?= htmlspecialchars($detalleAnuncio['NomTVivienda'], ENT_QUOTES, 'UTF-8') ?></dd>
+        <dt>Precio</dt>
+        <dd><?= htmlspecialchars((string)$detalleAnuncio['Precio'], ENT_QUOTES, 'UTF-8') ?> €</dd>
+        <dt>Ubicación</dt>
+        <dd><?= htmlspecialchars($detalleAnuncio['Ciudad'], ENT_QUOTES, 'UTF-8') ?>,
+            <?= htmlspecialchars($detalleAnuncio['NomPais'], ENT_QUOTES, 'UTF-8') ?></dd>
+        <dt>Fecha de publicación</dt>
+        <dd><?= htmlspecialchars($detalleAnuncio['FRegistro'], ENT_QUOTES, 'UTF-8') ?></dd>
+    </dl>
 
     <section class="descripcion">
         <h2>Descripción</h2>
@@ -99,23 +106,34 @@ try {
     <?php else: ?>
         <div class="lista-miniaturas">
         <?php foreach ($miniaturasAnuncio as $foto): ?>
-            <img src="<?= e(imagen_web($foto['Foto'])) ?>"
-                 alt="<?= htmlspecialchars($foto['Alternativo'], ENT_QUOTES, 'UTF-8') ?>"
-                 title="<?= htmlspecialchars($foto['Titulo'], ENT_QUOTES, 'UTF-8') ?>" />
+            <figure class="miniatura">
+                <button type="button" class="abrir-foto"
+                        data-foto="<?= e(imagen_web($foto['Foto'])) ?>"
+                        data-alt="<?= htmlspecialchars($foto['Alternativo'], ENT_QUOTES, 'UTF-8') ?>"
+                        aria-label="Ampliar foto: <?= htmlspecialchars($foto['Alternativo'], ENT_QUOTES, 'UTF-8') ?>">
+                    <img src="<?= e(imagen_web($foto['Foto'])) ?>"
+                         alt="<?= htmlspecialchars($foto['Alternativo'], ENT_QUOTES, 'UTF-8') ?>" />
+                </button>
+                <figcaption><?= htmlspecialchars($foto['Titulo'], ENT_QUOTES, 'UTF-8') ?></figcaption>
+            </figure>
         <?php endforeach; ?>
         </div>
+        <dialog class="visor-foto" aria-label="Foto ampliada">
+            <button type="button" class="cerrar-visor" aria-label="Cerrar foto ampliada">&times;</button>
+            <img src="" alt="" />
+        </dialog>
     <?php endif; ?>
-        <p>
-            <a href="<?= e(enlace(isset($enlaceFotos) ? $enlaceFotos : 'ver_fotos.php', array('id' => $idAnuncio))) ?>">Ver todas las fotos</a>
-        </p>
+        <a class="boton-fotos" href="<?= e(enlace(isset($enlaceFotos) ? $enlaceFotos : 'ver_fotos.php', array('id' => $idAnuncio))) ?>">
+            Ver todas las fotos
+        </a>
     </section>
 
     <section class="publicado-por">
         <h2>Publicado por</h2>
-        <p>
-            <a href="<?= e(enlace('perfil_usuario.php', array('id' => $detalleAnuncio['IdUsuario']))) ?>">
-                <?= htmlspecialchars($detalleAnuncio['NomUsuario'], ENT_QUOTES, 'UTF-8') ?>
-            </a>
-        </p>
+        <a class="perfil-anunciante" href="<?= e(enlace('perfil_usuario.php', array('id' => $detalleAnuncio['IdUsuario']))) ?>">
+            <img src="<?= e(imagen_web($detalleAnuncio['FotoUsuario'], 'img/pfp.jpg')) ?>"
+                 alt="Foto de perfil de <?= htmlspecialchars($detalleAnuncio['NomUsuario'], ENT_QUOTES, 'UTF-8') ?>" />
+            <span><?= htmlspecialchars($detalleAnuncio['NomUsuario'], ENT_QUOTES, 'UTF-8') ?></span>
+        </a>
     </section>
 <?php endif; ?>

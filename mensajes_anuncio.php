@@ -68,7 +68,7 @@ require_once 'inc/inicio.php';
 ?>
     <main id="contenido">
         <h1>Mensajes recibidos en el anuncio</h1>
-        <p><a href="<?= e(enlace('ver_anuncio.php', array('id' => $idAnuncio))) ?>"><span aria-hidden="true">⬅</span> Volver a mi anuncio</a></p>
+        <p><a class="boton" href="<?= e(enlace('ver_anuncio.php', array('id' => $idAnuncio))) ?>"><span aria-hidden="true">⬅</span> Volver a mi anuncio</a></p>
 <?php if ($errorBD !== null || $anuncio === null): ?>
         <p class="error"><?= e($errorBD !== null ? $errorBD : 'No se ha encontrado el anuncio.') ?></p>
 <?php else: ?>

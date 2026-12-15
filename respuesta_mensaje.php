@@ -85,7 +85,7 @@ require_once 'inc/inicio.php';
             <p class="mensaje-error"><?= e($error) ?></p>
 <?php endforeach; ?>
         </section>
-        <p><a href="<?= e(enlace('mensaje.php', array('id' => $id === null ? 1 : $id))) ?>">Volver al formulario</a></p>
+        <p><a class="boton" href="<?= e(enlace('mensaje.php', array('id' => $id === null ? 1 : $id))) ?>">Volver al formulario</a></p>
 <?php else: ?>
         <h1>Mensaje enviado con éxito</h1>
         <p>Tu mensaje ha sido enviado correctamente al anunciante. Aquí tienes un resumen de tu consulta:</p>
@@ -93,8 +93,8 @@ require_once 'inc/inicio.php';
             <p><strong>Tipo de mensaje:</strong> <?= e($tipoNombre) ?></p>
             <p><strong>Texto del mensaje:</strong> "<?= nl2br(e($texto)) ?>"</p>
         </section>
-        <p><a href="<?= e(enlace('index_log.php')) ?>">Volver a la página principal</a></p>
-        <p><a href="<?= e(enlace('mis_mensajes.php')) ?>">Ver mi bandeja de mensajes</a></p>
+        <p><a class="boton" href="<?= e(enlace('index_log.php')) ?>">Volver a la página principal</a></p>
+        <p><a class="boton" href="<?= e(enlace('mis_mensajes.php')) ?>">Ver mi bandeja de mensajes</a></p>
 <?php endif; ?>
     </main>
 <?php require_once 'inc/pie.php'; ?>

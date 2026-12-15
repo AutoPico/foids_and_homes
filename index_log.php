@@ -103,7 +103,7 @@ require_once 'inc/cabecera.php';
 require_once 'inc/inicio.php';
 ?>
     <main id="contenido">
-        <section aria-labelledby="titulo-panel">
+        <section class="panel-usuario" aria-labelledby="titulo-panel">
             <h1 id="titulo-panel">Mi Panel de Usuario</h1>
             <p class="saludo"><?= e(saludo($usuario)) ?></p>
             <nav aria-label="Menú de usuario registrado">

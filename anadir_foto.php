@@ -158,7 +158,7 @@ require_once 'inc/inicio.php';
           </div>
           <button type="submit">Añadir foto</button>
         </form>
-        <p><a href="<?= e(enlace('index_log.php')) ?>">Volver a mi panel</a></p>
+        <p><a class="boton" href="<?= e(enlace('index_log.php')) ?>">Volver a mi panel</a></p>
       </div>
     </main>
 <?php require_once 'inc/pie.php'; ?>

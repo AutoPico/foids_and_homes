@@ -75,6 +75,6 @@ require_once 'inc/inicio.php';
         <input type="hidden" name="confirmar" value="1" />
         <button type="submit">Eliminar definitivamente</button>
       </form>
-      <p><a href="<?= e(enlace('ver_foto.php', array('id' => (int) $foto['Anuncio']))) ?>">Cancelar</a></p>
+      <p><a class="boton" href="<?= e(enlace('ver_foto.php', array('id' => (int) $foto['Anuncio']))) ?>">Cancelar</a></p>
     </main>
 <?php require_once 'inc/pie.php'; ?>

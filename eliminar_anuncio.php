@@ -97,6 +97,6 @@ require_once 'inc/inicio.php';
         <input type="password" name="clave_actual" id="clave_actual" autocomplete="current-password" />
         <button type="submit">Eliminar definitivamente</button>
       </form>
-      <p><a href="<?= e(enlace('ver_anuncio.php', array('id' => $id))) ?>">Cancelar</a></p>
+      <p><a class="boton" href="<?= e(enlace('ver_anuncio.php', array('id' => $id))) ?>">Cancelar</a></p>
     </main>
 <?php require_once 'inc/pie.php'; ?>

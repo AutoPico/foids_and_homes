@@ -10,7 +10,7 @@ registrar_visita_anuncio($idAnuncio);
 
 $title = 'Detalle del anuncio';
 $css = array('detalle_anuncio');
-$js = array();
+$js = array('galeria_anuncio');
 require_once 'inc/cabecera.php';
 require_once 'inc/inicio.php';
 ?>

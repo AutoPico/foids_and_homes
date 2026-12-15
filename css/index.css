@@ -24,6 +24,51 @@ main > section > nav > ul {
   gap: 10px 24px;
   border-bottom: var(--linea) solid 7px;
 }
+
+main > .panel-usuario {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  background-color: var(--superficie);
+}
+
+main > .panel-usuario > h1 {
+  margin-top: 0;
+}
+
+main > .panel-usuario > .saludo {
+  text-align: center;
+  margin: 0 0 16px;
+}
+
+main > .panel-usuario > nav > ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  border-bottom: 0;
+}
+
+main > .panel-usuario > nav > ul > li > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 2px solid var(--linea);
+  border-radius: 8px;
+  background-color: var(--superficie-alt);
+  font-weight: bold;
+  text-align: center;
+}
+
+main > .panel-usuario > nav > ul > li > a:hover,
+main > .panel-usuario > nav > ul > li > a:focus-visible {
+  background-color: var(--hover-fondo);
+  color: var(--hover-texto);
+  text-decoration: none;
+}
 main > section > nav > ul > li > a {
   text-decoration: none;
   color: var(--texto);
@@ -145,20 +190,89 @@ main > div.articulos > a > article:hover {
   color: var(--texto);
 }
 
-.seleccion-expertos,
 .consejo-compra {
-  margin: 20px 0;
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
+  margin: 20px auto;
+  padding: 16px;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  background-color: var(--superficie);
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px 20px;
+  white-space: normal;
+}
+
+.consejo-compra > h2,
+.consejo-compra > p {
+  margin: 0;
+  text-align: left;
+}
+
+.consejo-compra > h2 {
+  flex: 0 0 auto;
+}
+
+.consejo-compra > p {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.seleccion-expertos {
+  width: 100%;
+  max-width: 950px;
+  margin: 20px auto;
   padding: 16px;
   border: 1px solid var(--linea);
   border-radius: 10px;
   background-color: var(--superficie);
 }
 
+.seleccion-expertos article {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-rows: max-content max-content max-content;
+  gap: 4px 20px;
+  align-items: start;
+  align-content: start;
+  padding: 5px;
+  border: var(--superficie) 5px solid;
+  border-radius: 10px;
+  background-color: var(--superficie);
+  color: var(--texto);
+}
+
 .seleccion-expertos article img {
+  grid-column: 1;
+  grid-row: 1 / span 3;
   width: 100%;
-  max-height: 320px;
+  height: 180px;
   object-fit: cover;
   border-radius: 8px;
+}
+
+.seleccion-expertos article h3,
+.seleccion-expertos article p {
+  grid-column: 2;
+}
+
+.seleccion-expertos article h3 {
+  grid-row: 1;
+  margin: 0;
+}
+
+.seleccion-expertos article p:first-of-type {
+  grid-row: 2;
+  margin: 0;
+}
+
+.seleccion-expertos article p:last-of-type {
+  grid-row: 3;
+  margin: 0;
 }
 
 @media (max-width: 1024px) {
@@ -172,6 +286,10 @@ main > div.articulos > a > article:hover {
 
 @media (max-width: 768px) {
   main > div.articulos { grid-template-columns: repeat(2, 1fr); }
+
+  main > .panel-usuario > nav > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
   main > section > nav > ul {
     flex-direction: column;
@@ -190,6 +308,17 @@ main > div.articulos > a > article:hover {
   }
 
   main > form > label { font-size: 1.3rem; }
+
+  .seleccion-expertos article {
+    grid-template-columns: 1fr;
+  }
+
+  .seleccion-expertos article img,
+  .seleccion-expertos article h3,
+  .seleccion-expertos article p {
+    grid-column: 1;
+    grid-row: auto;
+  }
 }
 
 @media (max-width: 480px) {
@@ -198,6 +327,9 @@ main > div.articulos > a > article:hover {
     margin-right: 12px;
   }
   main > div.articulos { grid-template-columns: 1fr; }
+  main > .panel-usuario > nav > ul {
+    grid-template-columns: 1fr;
+  }
   main > form {
     flex-direction: column;
     align-items: stretch;

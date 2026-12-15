@@ -135,6 +135,6 @@ require_once 'inc/inicio.php';
         <input type="password" name="clave_actual" id="clave_actual" autocomplete="current-password" />
         <button type="submit">Confirmar baja</button>
       </form>
-      <p><a href="index_log.php">Cancelar</a></p>
+      <p><a class="boton" href="index_log.php">Cancelar</a></p>
     </main>
 <?php require_once 'inc/pie.php'; ?>

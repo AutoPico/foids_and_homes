@@ -70,7 +70,7 @@ require_once 'inc/inicio.php';
 <main id="contenido">
         <h1>Mis Mensajes</h1>
 
-        <p><a href="<?= e(enlace('index_log.php')) ?>"><span aria-hidden="true">⬅</span> Volver a mi panel</a></p>
+        <p><a class="boton" href="<?= e(enlace('index_log.php')) ?>"><span aria-hidden="true">⬅</span> Volver a mi panel</a></p>
 
 <?php if ($errorBD !== null): ?>
         <p class="error"><?= e($errorBD) ?></p>

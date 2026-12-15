@@ -15,8 +15,9 @@ require_once 'inc/inicio.php';
 ?>
     <main id="contenido">
         <?php require 'inc/galeria_anuncio.php'; ?>
-        <p>
-            <a href="<?= e(enlace('detalle_anuncio.php', array('id' => $idAnuncio))) ?>">
+        <p class="acciones-fotos">
+            <a class="boton-volver" href="<?= e(enlace('detalle_anuncio.php', array('id' => $idAnuncio))) ?>">
+                <span aria-hidden="true">&larr;</span>
                 Volver al detalle del anuncio
             </a>
         </p>

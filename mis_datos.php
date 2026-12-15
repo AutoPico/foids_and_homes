@@ -268,7 +268,7 @@ require_once 'inc/inicio.php';
           </div>
           <button type="submit">Guardar cambios</button>
         </form>
-        <p><a href="<?= e(enlace('index_log.php')) ?>"><span aria-hidden="true">⬅</span> Volver a mi panel</a></p>
+        <p><a class="boton" href="<?= e(enlace('index_log.php')) ?>"><span aria-hidden="true">⬅</span> Volver a mi panel</a></p>
 <?php endif; ?>
       </div>
     </main>

@@ -16,7 +16,7 @@ require_once 'inc/inicio.php';
     <main id="contenido">
         <?php require 'inc/galeria_anuncio.php'; ?>
         <p>
-            <a href="<?= e(enlace('ver_anuncio.php', array('id' => $idAnuncio))) ?>">
+            <a class="boton" href="<?= e(enlace('ver_anuncio.php', array('id' => $idAnuncio))) ?>">
                 Volver a mi anuncio
             </a>
         </p>

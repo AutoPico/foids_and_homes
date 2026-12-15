@@ -86,7 +86,7 @@ require_once 'inc/inicio.php';
     <main id="contenido">
         <section class="estilos" aria-labelledby="titulo-estilos">
             <h1 id="titulo-estilos">Configurar el estilo de la página</h1>
-            <p><a href="<?= e(enlace('index_log.php')) ?>"><span aria-hidden="true">⬅</span> Volver a mi panel</a></p>
+            <p><a class="boton" href="<?= e(enlace('index_log.php')) ?>"><span aria-hidden="true">⬅</span> Volver a mi panel</a></p>
             <p class="introduccion-estilos">Elige cómo quieres ver la web. Tu selección quedará guardada para tus próximas visitas.</p>
 <?php if ($errorBD !== null): ?>
             <p class="error"><?= e($errorBD) ?></p>

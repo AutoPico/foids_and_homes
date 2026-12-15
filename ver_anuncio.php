@@ -11,7 +11,7 @@ $enlaceFotos = 'ver_foto.php'; // la ficha enlaza a la versión privada de "Ver 
 
 $title = 'Ver anuncio';
 $css = array('detalle_anuncio');
-$js = array();
+$js = array('galeria_anuncio');
 require_once 'inc/cabecera.php';
 require_once 'inc/inicio.php';
 ?>

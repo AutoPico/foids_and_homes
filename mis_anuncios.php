@@ -46,12 +46,12 @@ require_once 'inc/inicio.php';
             <div class="criterios">
                 <h1>Mis anuncios</h1>
                 <p>Total de anuncios publicados: <strong><?= e(count($anuncios)) ?></strong></p>
-                <p><a href="<?= e(enlace('index_log.php')) ?>"><span aria-hidden="true">⬅</span> Volver a mi panel</a></p>
+                <p><a class="boton" href="<?= e(enlace('index_log.php')) ?>"><span aria-hidden="true">⬅</span> Volver a mi panel</a></p>
             </div>
 <?php if ($errorBD !== null): ?>
             <p class="error"><?= e($errorBD) ?></p>
 <?php elseif (empty($anuncios)): ?>
-            <p class="vacio">Todavía no tienes ningún anuncio. <a href="<?= e(enlace('crear_anuncio.php')) ?>">Crea el primero</a>.</p>
+            <p class="vacio">Todavía no tienes ningún anuncio. <a class="boton" href="<?= e(enlace('crear_anuncio.php')) ?>">Crea el primero</a>.</p>
 <?php else: ?>
     <?php foreach ($anuncios as $a): ?>
             <a href="<?= e(enlace('ver_anuncio.php', array('id' => $a['IdAnuncio']))) ?>">
@@ -69,9 +69,9 @@ require_once 'inc/inicio.php';
                     <h3><?= e((string)$a['Precio']) ?> €</h3>
                 </article>
             </a>
-            <p class="acciones"><a href="<?= e(enlace('anadir_foto.php', array('id' => $a['IdAnuncio']))) ?>">Añadir foto a este anuncio</a></p>
-            <p class="acciones"><a href="<?= e(enlace('modificar_anuncio.php', array('id' => $a['IdAnuncio']))) ?>">Modificar anuncio</a></p>
-            <p class="acciones"><a href="<?= e(enlace('eliminar_anuncio.php', array('id' => $a['IdAnuncio']))) ?>">Eliminar anuncio</a></p>
+            <p class="acciones"><a class="boton" href="<?= e(enlace('anadir_foto.php', array('id' => $a['IdAnuncio']))) ?>">Añadir foto a este anuncio</a></p>
+            <p class="acciones"><a class="boton" href="<?= e(enlace('modificar_anuncio.php', array('id' => $a['IdAnuncio']))) ?>">Modificar anuncio</a></p>
+            <p class="acciones"><a class="boton" href="<?= e(enlace('eliminar_anuncio.php', array('id' => $a['IdAnuncio']))) ?>">Eliminar anuncio</a></p>
     <?php endforeach; ?>
 <?php endif; ?>
         </section>

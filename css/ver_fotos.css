@@ -47,13 +47,28 @@ main > .galeria-fotos > h2 {
   text-align: center;
   color: var(--texto);
 }
-main > p {
+main > .acciones-fotos {
   max-width: 900px;
   margin: 20px auto 0;
+  text-align: center;
 }
-main > p > a {
-  color: var(--enlace);
+
+main > .acciones-fotos > .boton-volver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 2px solid var(--linea);
+  border-radius: 7px;
+  background-color: var(--acento);
+  color: var(--texto);
+  font-weight: bold;
+  text-decoration: none;
 }
-main > p > a:hover {
-  color: var(--enlace-hover);
+
+main > .acciones-fotos > .boton-volver:hover,
+main > .acciones-fotos > .boton-volver:focus-visible {
+  background-color: var(--hover-fondo);
+  color: var(--hover-texto);
 }

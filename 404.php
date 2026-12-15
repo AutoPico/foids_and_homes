@@ -12,6 +12,6 @@ require_once 'inc/inicio.php';
         <h1>ERROR 404</h1>
         <h2>Página no encontrada</h2>
         <p>Lo sentimos, la página que buscas no existe.</p>
-        <a href="<?= e(usuario_actual() !== null ? enlace('index_log.php') : 'index.php') ?>">Volver a la página principal</a>
+        <a class="boton" href="<?= e(usuario_actual() !== null ? enlace('index_log.php') : 'index.php') ?>">Volver a la página principal</a>
     </main>
 <?php require_once 'inc/pie.php'; ?>

@@ -16,7 +16,8 @@ main>article {
     border-radius: 12px;
     padding: 30px;
     width: 100%;
-    max-width: 900px;
+    max-width: 950px;
+    box-sizing: border-box;
     color: var(--texto);
     display: flex;
     justify-content: center;
@@ -44,9 +45,13 @@ main>article>.foto-principal>img {
     object-fit: cover;
 }
 
-main>article>h2 {
+main>article>section>h2 {
     font-size: 1.5rem;
     color: var(--texto);
+    width: 100%;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: var(--linea) solid 3px;
 }
 
 main>article>p {
@@ -70,6 +75,7 @@ main>article>dl {
     padding: 15px;
     border-radius: 8px;
     width: 100%;
+    box-sizing: border-box;
 }
 
 main>article>dl>dt {
@@ -81,29 +87,159 @@ main>article>dl>dd {
     margin: 0;
 }
 
+main>article>section {
+    width: 100%;
+}
+
+main>article>.descripcion>p {
+    margin: 0;
+    line-height: 1.65;
+}
+
+main>article>.caracteristicas>ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 20px;
+    padding: 15px;
+    margin: 0;
+    list-style: none;
+    background-color: var(--velo);
+    border-radius: 8px;
+}
+
 main>article>.miniaturas {
     width: 100%;
 }
 
 .lista-miniaturas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: 15px;
     width: 100%;
 }
 
-.lista-miniaturas>img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
+.lista-miniaturas>.miniatura {
+    margin: 0;
+    overflow: hidden;
     border-radius: 8px;
     border: 2px solid var(--linea);
-    transition: transform 0.2s;
+    background-color: var(--superficie-alt);
 }
 
-.lista-miniaturas>img:hover {
-    transform: scale(1.05);
+.lista-miniaturas>.miniatura>.abrir-foto {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.lista-miniaturas>.miniatura>.abrir-foto>img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.lista-miniaturas>.miniatura>figcaption {
+    padding: 8px 10px;
+    color: var(--texto);
+    line-height: 1.35;
+}
+
+.visor-foto {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    width: min(72vw, 900px);
+    max-width: none;
+    height: min(72vh, 650px);
+    max-height: none;
+    margin: 0;
+    padding: 48px 18px 18px;
+    border: 2px solid var(--linea);
+    border-radius: 12px;
+    background-color: var(--superficie);
+    overflow: hidden;
+    transform: translate(-50%, -50%);
+}
+
+.visor-foto::backdrop {
+    background-color: rgba(0, 0, 0, 0.82);
+}
+
+.visor-foto>img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.visor-foto>.cerrar-visor {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 2px solid var(--linea);
+    border-radius: 50%;
+    background-color: var(--acento);
+    color: var(--texto);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+main>article>.miniaturas>.boton-fotos {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 11px 20px;
+    border-radius: 7px;
+    background-color: var(--acento);
+    color: var(--texto);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+main>article>.miniaturas>.boton-fotos:hover,
+main>article>.miniaturas>.boton-fotos:focus-visible {
+    background-color: var(--hover-fondo);
+    color: var(--hover-texto);
+}
+
+main>article>.publicado-por>.perfil-anunciante {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 14px 22px;
+    border: 2px solid var(--linea);
+    border-radius: 12px;
+    background-color: var(--superficie-alt);
+    color: var(--texto);
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+}
+
+main>article>.publicado-por>.perfil-anunciante:hover,
+main>article>.publicado-por>.perfil-anunciante:focus-visible {
+    background-color: var(--hover-fondo);
+    color: var(--hover-texto);
+}
+
+main>article>.publicado-por>.perfil-anunciante>img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--linea);
 }
 
 main>article>form {
@@ -145,6 +281,10 @@ main>article>form>button:hover {
         font-size: 1.5rem;
     }
     main>article>dl {
+        grid-template-columns: 1fr;
+    }
+    main>article>.caracteristicas>ul,
+    .lista-miniaturas {
         grid-template-columns: 1fr;
     }
 }

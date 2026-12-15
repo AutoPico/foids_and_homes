@@ -171,6 +171,6 @@ require_once 'inc/inicio.php';
         </div>
       </section>
 <?php endif; ?>
-      <a href="<?= e(enlace('solicitar_folleto.php')) ?>">Volver al formulario</a>
+      <a class="boton" href="<?= e(enlace('solicitar_folleto.php')) ?>">Volver al formulario</a>
     </main>
 <?php require_once 'inc/pie.php'; ?>
